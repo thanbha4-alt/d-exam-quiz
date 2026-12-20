@@ -1,0 +1,3860 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دفتر العملي — قواعد المعطيات (6 نماذج · 108 سؤالاً)</title>
+  <meta name="description" content="منصة تدريبية تحريرية لمقرر قواعد المعطيات العملي: 6 نماذج امتحانية شاملة للمحاضرات الـ 11 مع تصحيح فوري وتفسير علمي." />
+
+  <!-- Editorial & Technical Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS (CSS CUSTOM PROPERTIES)
+       ========================================================================= */
+    :root {
+      /* Natural Earthy Palette */
+      --bg-canvas: #F6F3EC;
+      --bg-surface: #FCFBF7;
+      --bg-muted: #ECE7DC;
+      --bg-code: #EFEAE0;
+
+      --ink-primary: #1E2320;
+      --ink-secondary: #4E554F;
+      --ink-muted: #7C8078;
+
+      --border-hairline: #D8D1C4;
+      --border-strong: #B8B0A0;
+
+      --accent-olive: #4A5D4E;
+      --accent-olive-hover: #3B4C3F;
+      --accent-olive-soft: #E6ECE6;
+
+      --accent-terracotta: #A24936;
+      --accent-terracotta-soft: #F6E8E4;
+
+      --accent-ochre: #9A713C;
+      --accent-ochre-soft: #F4ECE0;
+
+      /* Typography */
+      --font-serif: 'Amiri', 'Noto Naskh Arabic', Georgia, serif;
+      --font-sans: 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+      /* Spacing & Layout */
+      --container-max: 1180px;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-pill: 999px;
+
+      /* Motion */
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-fast: 240ms;
+      --dur-med: 380ms;
+      --dur-slow: 600ms;
+    }
+
+    /* =========================================================================
+       2. RESET, BASE & SILENT DETAILS (SCROLLBAR, SELECTION)
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.75;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: var(--accent-olive-soft);
+      color: var(--ink-primary);
+    }
+
+    /* Custom Editorial Scrollbar */
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-canvas);
+      border-right: 1px solid var(--border-hairline);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border: 2px solid var(--bg-canvas);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-olive);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: inherit;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent-olive);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(1.125rem, 3.5vw, 2.5rem);
+    }
+
+    /* Editorial Typography Helpers */
+    .font-serif {
+      font-family: var(--font-serif);
+    }
+    .font-mono {
+      font-family: var(--font-mono);
+    }
+
+    .kicker {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .kicker::before {
+      content: '';
+      display: inline-block;
+      width: 22px;
+      height: 1px;
+      background-color: var(--accent-olive);
+    }
+
+    /* Inline LTR SQL Code Formatting */
+    .sql-code {
+      font-family: var(--font-mono);
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-size: 0.86em;
+      line-height: 1.5;
+      padding: 0.08rem 0.42rem;
+      margin-inline: 0.14rem;
+      background-color: var(--bg-code);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      vertical-align: baseline;
+      word-break: break-word;
+    }
+
+    /* =========================================================================
+       3. BUTTONS (NO DROP SHADOWS, CRISP HAIRLINES & SMOOTH TRANSITIONS)
+       ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.78rem 1.45rem;
+      font-size: 0.925rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-med) var(--ease-editorial),
+                  border-color var(--dur-med) var(--ease-editorial),
+                  color var(--dur-med) var(--ease-editorial),
+                  transform var(--dur-fast) var(--ease-editorial);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-olive);
+      color: #FCFBF7;
+      border-color: var(--accent-olive);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-olive-hover);
+      border-color: var(--accent-olive-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--border-hairline);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background-color: var(--bg-muted);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--ink-secondary);
+      border-color: transparent;
+      padding-inline: 0.75rem;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      color: var(--ink-primary);
+      background-color: var(--bg-muted);
+    }
+
+    .btn-danger-ghost {
+      background-color: transparent;
+      color: var(--accent-terracotta);
+      border: 1px solid var(--border-hairline);
+      padding: 0.5rem 0.95rem;
+      font-size: 0.825rem;
+    }
+    .btn-danger-ghost:hover:not(:disabled) {
+      background-color: var(--accent-terracotta-soft);
+      border-color: var(--accent-terracotta);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* =========================================================================
+       4. TOP NAVBAR (MINIMAL, 4 LINKS + 1 CTA, 1PX HAIRLINE)
+       ========================================================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(246, 243, 236, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .navbar-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.65rem;
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      border-right: 1px solid var(--border-hairline);
+      padding-right: 0.65rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      position: relative;
+      padding-block: 0.25rem;
+      transition: color var(--dur-fast) var(--ease-editorial);
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--accent-olive);
+      transition: width var(--dur-med) var(--ease-editorial);
+    }
+    .nav-link:hover {
+      color: var(--ink-primary);
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      padding: 1.25rem;
+    }
+    .mobile-drawer.open {
+      display: block;
+    }
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .mobile-drawer-links a,
+    .mobile-drawer-links button {
+      text-align: right;
+      padding: 0.75rem 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    @media (max-width: 860px) {
+      .nav-links, .nav-desktop-cta {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .brand-sub {
+        display: none;
+      }
+    }
+
+    /* =========================================================================
+       5. ASYMMETRIC EDITORIAL HERO & LIVE DOSSIER
+       ========================================================================= */
+    .hero-section {
+      padding-block: clamp(2.5rem, 6vw, 4.75rem) clamp(2rem, 4vw, 3.5rem);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
+    }
+
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(2.25rem, 4.8vw, 3.65rem);
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--ink-primary);
+      margin-top: 1rem;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--ink-secondary);
+      max-width: 54ch;
+      margin-bottom: 2rem;
+      line-height: 1.85;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    /* Live Editorial Dossier Panel */
+    .dossier-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 1.65rem;
+    }
+
+    .dossier-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 1.25rem;
+    }
+
+    .dossier-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .dossier-date {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .dossier-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat-cell {
+      padding: 0.9rem;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-value {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.15;
+    }
+
+    .stat-value small {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .dossier-progress-bar {
+      width: 100%;
+      height: 4px;
+      background-color: var(--bg-muted);
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+    }
+
+    .dossier-progress-fill {
+      height: 100%;
+      background-color: var(--accent-olive);
+      transition: width var(--dur-slow) var(--ease-editorial);
+    }
+
+    .dossier-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-hairline);
+      flex-wrap: wrap;
+    }
+
+    /* Editorial Switch */
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      user-select: none;
+    }
+
+    .switch-track {
+      width: 38px;
+      height: 20px;
+      border-radius: 99px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-muted);
+      position: relative;
+      transition: background-color var(--dur-med) var(--ease-editorial), border-color var(--dur-med) var(--ease-editorial);
+    }
+    .switch-track.active {
+      background-color: var(--accent-olive);
+      border-color: var(--accent-olive);
+    }
+    .switch-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--bg-surface);
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      transition: transform var(--dur-med) var(--ease-editorial);
+    }
+    .switch-track.active .switch-thumb {
+      transform: translateX(-18px);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================================================
+       6. CINEMATIC EDITORIAL VISUAL FRAME (21:9 DESKTOP / 16:9 MOBILE)
+       ========================================================================= */
+    .diagram-section {
+      padding-block: 1rem clamp(2.5rem, 5vw, 4.25rem);
+    }
+
+    .editorial-figure {
+      margin: 0;
+    }
+
+    .cinematic-frame {
+      width: 100%;
+      aspect-ratio: 21 / 9;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(0.75rem, 2vw, 1.75rem);
+    }
+
+    .cinematic-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .editorial-caption {
+      margin-top: 0.85rem;
+      font-size: 0.825rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .cinematic-frame {
+        aspect-ratio: 16 / 9;
+      }
+    }
+
+    /* =========================================================================
+       7. ASYMMETRIC 6-MODEL EDITORIAL GRID
+       ========================================================================= */
+    .models-section {
+      padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 2.25rem;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.25;
+      margin-top: 0.45rem;
+    }
+
+    .section-note {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      max-width: 38ch;
+    }
+
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.25rem;
+    }
+
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+
+    @media (max-width: 860px) {
+      .span-7, .span-5, .span-6 {
+        grid-column: span 12;
+      }
+    }
+
+    .model-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: clamp(1.35rem, 2.5vw, 1.85rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.35rem;
+      transition: border-color var(--dur-med) var(--ease-editorial),
+                  background-color var(--dur-med) var(--ease-editorial),
+                  transform var(--dur-med) var(--ease-editorial);
+    }
+
+    .model-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .model-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .model-index {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 0.95;
+      color: var(--accent-olive);
+      opacity: 0.85;
+    }
+
+    .status-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.22rem 0.7rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-muted);
+      background-color: var(--bg-canvas);
+    }
+
+    .status-pill.done {
+      background-color: var(--accent-olive-soft);
+      border-color: rgba(74, 93, 78, 0.35);
+      color: var(--accent-olive);
+    }
+
+    .model-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 0.35rem;
+      line-height: 1.35;
+    }
+
+    .model-meta {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .focus-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .focus-tag {
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .model-footer {
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .model-score-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    .mini-rail {
+      width: 100%;
+      height: 3px;
+      background-color: var(--bg-muted);
+      overflow: hidden;
+    }
+
+    .mini-rail-fill {
+      height: 100%;
+      background-color: var(--accent-olive);
+      transition: width var(--dur-slow) var(--ease-editorial);
+    }
+
+    /* =========================================================================
+       8. HUMAN STORYTELLING SECTION ("لماذا بدأنا؟")
+       ========================================================================= */
+    .story-band {
+      background-color: var(--bg-muted);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      padding-block: clamp(3rem, 6vw, 5rem);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 4fr 8fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
+    }
+
+    .story-prose {
+      font-size: 1.04rem;
+      color: var(--ink-secondary);
+      line-height: 1.95;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .story-prose strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .story-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 2rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .metric-num {
+      font-family: var(--font-serif);
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.1;
+      display: block;
+    }
+
+    .metric-desc {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+      display: block;
+    }
+
+    @media (max-width: 820px) {
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+      .story-metrics {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+
+    /* =========================================================================
+       9. INTERACTIVE QUIZ VIEW (FULL-FOCUS EDITORIAL MODE)
+       ========================================================================= */
+    .quiz-shell {
+      max-width: 820px;
+      margin-inline: auto;
+      padding-block: clamp(1.5rem, 4vw, 3rem) 5.5rem;
+    }
+
+    .quiz-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .quiz-meta-strip {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .lecture-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.22rem 0.65rem;
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-secondary);
+      border-radius: var(--radius-sm);
+    }
+
+    .counter-mono {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .quiz-progress-rail {
+      width: 100%;
+      height: 2px;
+      background-color: var(--border-hairline);
+      margin-bottom: 2rem;
+      overflow: hidden;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background-color: var(--accent-olive);
+      transition: width var(--dur-med) var(--ease-editorial);
+    }
+
+    .question-sheet {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: clamp(1.35rem, 3.5vw, 2.5rem);
+    }
+
+    .question-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+      font-weight: 700;
+      line-height: 1.75;
+      color: var(--ink-primary);
+      margin-bottom: 1.85rem;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .option-card {
+      width: 100%;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.15rem;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      color: var(--ink-primary);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      transition: border-color var(--dur-med) var(--ease-editorial),
+                  background-color var(--dur-med) var(--ease-editorial),
+                  color var(--dur-med) var(--ease-editorial);
+    }
+
+    .option-card:hover:not(:disabled) {
+      border-color: var(--accent-olive);
+      background-color: var(--bg-surface);
+    }
+
+    .option-card:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      color: var(--ink-secondary);
+      border-radius: var(--radius-sm);
+      transition: background-color var(--dur-med) var(--ease-editorial),
+                  color var(--dur-med) var(--ease-editorial),
+                  border-color var(--dur-med) var(--ease-editorial);
+    }
+
+    .option-content {
+      flex: 1;
+    }
+
+    .option-card.is-correct {
+      background-color: var(--accent-olive-soft);
+      border-color: var(--accent-olive);
+      color: var(--ink-primary);
+    }
+    .option-card.is-correct .option-letter {
+      background-color: var(--accent-olive);
+      border-color: var(--accent-olive);
+      color: #FCFBF7;
+    }
+
+    .option-card.is-wrong {
+      background-color: var(--accent-terracotta-soft);
+      border-color: var(--accent-terracotta);
+      color: var(--ink-primary);
+    }
+    .option-card.is-wrong .option-letter {
+      background-color: var(--accent-terracotta);
+      border-color: var(--accent-terracotta);
+      color: #FCFBF7;
+    }
+
+    .option-card.is-dimmed {
+      opacity: 0.55;
+    }
+
+    /* Hint & Explanation Boxes */
+    .hint-box {
+      margin-top: 1rem;
+      padding: 1rem 1.2rem;
+      background-color: var(--accent-ochre-soft);
+      border: 1px solid rgba(154, 113, 60, 0.35);
+      border-right: 3px solid var(--accent-ochre);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      color: var(--ink-primary);
+      animation: fadeUp 320ms var(--ease-editorial) forwards;
+    }
+
+    .hint-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-ochre);
+      margin-bottom: 0.25rem;
+    }
+
+    .explanation-box {
+      margin-top: 1.25rem;
+      padding: 1.15rem 1.3rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      animation: fadeUp 360ms var(--ease-editorial) forwards;
+    }
+
+    .explanation-box.correct {
+      background-color: var(--accent-olive-soft);
+      border-color: rgba(74, 93, 78, 0.4);
+      border-right: 3px solid var(--accent-olive);
+    }
+
+    .explanation-box.wrong {
+      background-color: var(--accent-terracotta-soft);
+      border-color: rgba(162, 73, 54, 0.4);
+      border-right: 3px solid var(--accent-terracotta);
+    }
+
+    .explanation-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+    .explanation-box.correct .explanation-title { color: var(--accent-olive); }
+    .explanation-box.wrong .explanation-title { color: var(--accent-terracotta); }
+
+    .quiz-action-bar {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .kbd-hint {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* Smart Sticky Mobile Thumb Bar */
+    @media (max-width: 640px) {
+      .kbd-hint {
+        display: none;
+      }
+      .quiz-action-bar {
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        z-index: 40;
+        margin-top: 0;
+        padding: 0.85rem 1.125rem;
+        background-color: rgba(252, 251, 247, 0.96);
+        backdrop-filter: blur(8px);
+        border-top: 1px solid var(--border-hairline);
+      }
+      .quiz-action-bar .btn {
+        flex: 1;
+        padding-block: 0.82rem;
+      }
+    }
+
+    /* =========================================================================
+       10. RESULTS & REVIEW VIEW
+       ========================================================================= */
+    .results-shell {
+      max-width: 880px;
+      margin-inline: auto;
+      padding-block: clamp(1.75rem, 4vw, 3.25rem) 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    .scorecard {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: clamp(1.5rem, 4vw, 2.75rem);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-svg {
+      width: 148px;
+      height: 148px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-progress {
+      transition: stroke-dashoffset 900ms var(--ease-editorial);
+    }
+
+    .ring-center {
+      position: absolute;
+      text-align: center;
+    }
+
+    .ring-pct {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1;
+      display: block;
+    }
+
+    .ring-fraction {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+      display: block;
+    }
+
+    .scorecard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.35rem;
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    .filter-tab {
+      padding: 0.55rem 1.05rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: background-color var(--dur-fast) var(--ease-editorial), color var(--dur-fast) var(--ease-editorial);
+    }
+    .filter-tab.active {
+      background-color: var(--accent-olive);
+      color: #FCFBF7;
+    }
+
+    .review-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-right-width: 3px;
+      border-radius: var(--radius-sm);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .review-card.correct { border-right-color: var(--accent-olive); }
+    .review-card.wrong { border-right-color: var(--accent-terracotta); }
+
+    .review-answers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .review-ans-box {
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+    }
+    .review-ans-box.correct { background-color: var(--accent-olive-soft); border-color: rgba(74, 93, 78, 0.35); }
+    .review-ans-box.wrong { background-color: var(--accent-terracotta-soft); border-color: rgba(162, 73, 54, 0.35); }
+
+    @media (max-width: 720px) {
+      .scorecard {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+      .scorecard-actions {
+        justify-content: center;
+      }
+    }
+
+    /* =========================================================================
+       11. PRACTICAL 3-COLUMN FOOTER
+       ========================================================================= */
+    .site-footer {
+      margin-top: auto;
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 3rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1.1fr;
+      gap: 2.5rem;
+      padding-bottom: 2.5rem;
+    }
+
+    .footer-heading {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 0.9rem;
+    }
+
+    .footer-text {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      line-height: 1.8;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      transition: color var(--dur-fast) var(--ease-editorial);
+      text-align: right;
+    }
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--accent-olive);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-hairline);
+      padding-block: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .designer-credit {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    @media (max-width: 780px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+      }
+    }
+
+    /* =========================================================================
+       12. CUSTOM MODALS, FORMS & TOAST (ZERO NATIVE ALERTS)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background-color: rgba(30, 35, 32, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      animation: fadeUp 320ms var(--ease-editorial) forwards;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .field-group {
+      margin-bottom: 1rem;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .field-input, .field-textarea {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      padding: 0.7rem 0.9rem;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      color: var(--ink-primary);
+      transition: border-color var(--dur-fast) var(--ease-editorial);
+    }
+    .field-input:focus, .field-textarea:focus {
+      border-color: var(--accent-olive);
+      outline: none;
+    }
+    .field-textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .form-error {
+      font-size: 0.8rem;
+      color: var(--accent-terracotta);
+      margin-top: 0.35rem;
+      display: none;
+    }
+    .form-error.visible {
+      display: block;
+    }
+
+    .form-success {
+      padding: 1rem;
+      background-color: var(--accent-olive-soft);
+      border: 1px solid var(--accent-olive);
+      border-radius: var(--radius-sm);
+      color: var(--ink-primary);
+      font-size: 0.9rem;
+      display: none;
+    }
+    .form-success.visible {
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 90;
+      background-color: var(--ink-primary);
+      color: var(--bg-surface);
+      padding: 0.7rem 1.35rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-med) var(--ease-editorial), transform var(--dur-med) var(--ease-editorial);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Subtle Scroll Reveal & View Transitions */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-slow) var(--ease-editorial), transform var(--dur-slow) var(--ease-editorial);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       MINIMAL EDITORIAL NAVBAR
+       ========================================================================= -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" onclick="UI_RENDERER.goHome(event)" class="brand" aria-label="العودة إلى الرئيسية">
+        <span class="brand-title">دفتر العملي</span>
+        <span class="brand-sub">قواعد المعطيات</span>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#models" onclick="UI_RENDERER.navigateSection('models', event)" class="nav-link">النماذج الستة</a>
+        <a href="#why-started" onclick="UI_RENDERER.navigateSection('why-started', event)" class="nav-link">لماذا بدأنا؟</a>
+        <a href="#diagram" onclick="UI_RENDERER.navigateSection('diagram', event)" class="nav-link">خريطة المقرر</a>
+        <button type="button" onclick="MODAL_MANAGER.openContact()" class="nav-link">تواصل</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="navPrimaryCta" type="button" onclick="QUIZ_ENGINE.startSmartModel()" class="btn btn-primary nav-desktop-cta">
+          ابدأ النموذج الأول
+        </button>
+
+        <button id="mobileMenuToggle" type="button" class="mobile-menu-btn" aria-label="فتح القائمة" aria-expanded="false" onclick="UI_RENDERER.toggleMobileMenu()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Clean Mobile Drawer -->
+    <div id="mobileDrawer" class="mobile-drawer">
+      <div class="mobile-drawer-links">
+        <a href="#models" onclick="UI_RENDERER.navigateSection('models', event); UI_RENDERER.closeMobileMenu();">النماذج الستة</a>
+        <a href="#why-started" onclick="UI_RENDERER.navigateSection('why-started', event); UI_RENDERER.closeMobileMenu();">لماذا بدأنا؟</a>
+        <a href="#diagram" onclick="UI_RENDERER.navigateSection('diagram', event); UI_RENDERER.closeMobileMenu();">خريطة المقرر</a>
+        <button type="button" onclick="UI_RENDERER.closeMobileMenu(); MODAL_MANAGER.openContact();">تواصل</button>
+      </div>
+      <button id="mobilePrimaryCta" type="button" onclick="UI_RENDERER.closeMobileMenu(); QUIZ_ENGINE.startSmartModel();" class="btn btn-primary" style="width: 100%;">
+        ابدأ النموذج الأول
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN APPLICATION ROOT
+       ========================================================================= -->
+  <main id="appRoot" style="flex: 1;"></main>
+
+  <!-- =========================================================================
+       PRACTICAL 3-COLUMN EDITORIAL FOOTER
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom: 0.75rem;">
+            <span class="brand-title" style="font-size: 1.35rem;">دفتر العملي</span>
+          </div>
+          <p class="footer-text">
+            منصة تدريبية مستقلة لمقرر قواعد المعطيات العملي، مصممة لتدريب الطلاب على صياغة أسئلة المختبر وفخاخ SQL دون تشتيت. إصدار ديسمبر 2026.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">روابط سريعة</h4>
+          <ul class="footer-links">
+            <li><a href="#models" onclick="UI_RENDERER.navigateSection('models', event)">النماذج الستة</a></li>
+            <li><a href="#why-started" onclick="UI_RENDERER.navigateSection('why-started', event)">لماذا بدأنا؟</a></li>
+            <li><a href="#diagram" onclick="UI_RENDERER.navigateSection('diagram', event)">خريطة التنفيذ</a></li>
+            <li><button type="button" onclick="MODAL_MANAGER.openContact()">أرسل ملاحظة أو تصحيحاً</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">التشغيل والتواصل</h4>
+          <p class="footer-text" style="margin-bottom: 0.85rem;">
+            يعمل الموقع كملف واحد ساكن متوافق تماماً مع GitHub Pages ويحفظ نتائجك محلياً على جهازك فقط.
+          </p>
+          <button type="button" onclick="MODAL_MANAGER.openContact()" class="btn btn-secondary" style="padding: 0.55rem 1.05rem; font-size: 0.84rem;">
+            تواصل مع المصمم
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 دفتر العملي — جميع الأسئلة مخصصة للتدريب الأكاديمي.</span>
+        <span class="designer-credit">تصميم وتطوير: بهاء الدين طحان</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       CUSTOM MODAL 1: RESET PROGRESS CONFIRMATION
+       ========================================================================= -->
+  <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="resetModalTitle" class="modal-title">تأكيد تصفير السجل</h3>
+        <button type="button" onclick="MODAL_MANAGER.closeAll()" aria-label="إغلاق" class="btn-ghost" style="padding: 0.35rem;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p style="font-size: 0.94rem; color: var(--ink-secondary); margin-bottom: 1.5rem; line-height: 1.8;">
+        سيتم مسح جميع العلامات المحفوظة للنماذج الستة من هذا المتصفح لتبدأ التدريب من الصفر. لا يمكن التراجع عن هذه الخطوة.
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+        <button type="button" onclick="MODAL_MANAGER.closeAll()" class="btn btn-secondary">إلغاء</button>
+        <button type="button" onclick="MODAL_MANAGER.confirmReset()" class="btn" style="background-color: var(--accent-terracotta); color: #FCFBF7;">تصفير السجل الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CUSTOM MODAL 2: CONTACT / ERROR REPORT FORM
+       ========================================================================= -->
+  <div id="contactModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="contactModalTitle" class="modal-title">إرسال ملاحظة أو تصحيح</h3>
+        <button type="button" onclick="MODAL_MANAGER.closeAll()" aria-label="إغلاق" class="btn-ghost" style="padding: 0.35rem;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="contactForm" onsubmit="MODAL_MANAGER.handleContactSubmit(event)" novalidate>
+        <div class="field-group">
+          <label for="senderName" class="field-label">الاسم</label>
+          <input id="senderName" type="text" class="field-input" placeholder="مثال: كريم الحلبي — سنة ثالثة" required />
+          <div id="nameErr" class="form-error">يرجى كتابة اسمك أولاً.</div>
+        </div>
+
+        <div class="field-group">
+          <label for="senderEmail" class="field-label">البريد الإلكتروني (اختياري)</label>
+          <input id="senderEmail" type="email" class="field-input" dir="ltr" style="text-align: right;" placeholder="kareem@university.edu" />
+          <div id="emailErr" class="form-error">صيغة البريد الإلكتروني غير صحيحة.</div>
+        </div>
+
+        <div class="field-group">
+          <label for="senderMsg" class="field-label">الملاحظة أو رقم السؤال</label>
+          <textarea id="senderMsg" class="field-textarea" placeholder="مثال: اقتراح إضافة سؤال حول COALESCE في النموذج الثالث..." required></textarea>
+          <div id="msgErr" class="form-error">يرجى كتابة ملاحظتك (10 محارف على الأقل).</div>
+        </div>
+
+        <div id="contactSuccess" class="form-success">
+          تم استلام ملاحظتك بنجاح وحفظها محلياً. شكراً لمساهمتك في تحسين دفتر العملي.
+        </div>
+
+        <div id="contactActions" style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem;">
+          <button type="button" onclick="MODAL_MANAGER.closeAll()" class="btn btn-secondary">إغلاق</button>
+          <button type="submit" class="btn btn-primary">إرسال الملاحظة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Editorial Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- =========================================================================
+       MODULAR APPLICATION SCRIPT
+       ========================================================================= -->
+  <script>
+    /* =========================================================================
+       MODULE 1: CONFIG
+       ========================================================================= */
+    const CONFIG = {
+      STORAGE_KEY: 'daftar_amali_db_progress_v2',
+      SETTINGS_KEY: 'daftar_amali_db_settings_v2',
+      LETTERS: ['A', 'B', 'C', 'D']
+    };
+
+    /* =========================================================================
+       MODULE 2: EXAM_DATA (ALL 6 MODELS × 18 QUESTIONS = 108 QUESTIONS)
+       ========================================================================= */
+    const EXAM_DATA = [
+      {
+        id: 1,
+        numeral: '01',
+        spanClass: 'span-7',
+        title: 'النموذج الأول — تأسيس المخططات والاستعلامات الجوهرية',
+        meta: '18 سؤالاً · 20 دقيقة · المحاضرات 1–11',
+        focusTags: ['اعتماد دائري', 'HAVING', 'Correlated Subquery', 'ON DELETE CASCADE'],
+        questions: [
+          {
+            lecture: 'المحاضرة 1',
+            q: 'عند تثبيت PostgreSQL في المختبر، ما هو المنفذ (Port) الافتراضي واسم المستخدم الأعلى (Superuser) اللذان يتم الاتصال بهما في pgAdmin 4؟',
+            options: [
+              'المنفذ 1433 والمستخدم sa',
+              'المنفذ 5432 والمستخدم postgres',
+              'المنفذ 5432 والمستخدم admin',
+              'المنفذ 3306 والمستخدم postgres'
+            ],
+            correct: 1,
+            hint: 'تذكّر الإعدادات القياسية التي يطلبها المثبّت عند الاتصال الأول بخادم PostgreSQL، وميّزها عن منفذ MySQL (3306) وSQL Server (1433).',
+            explanation: 'المنفذ الافتراضي لـ PostgreSQL هو 5432 والمستخدم الأعلى هو postgres.'
+          },
+          {
+            lecture: 'المحاضرة 2',
+            q: 'في مخطط الكينونة–العلاقة (ERD) لقاعدة الشركة، يُرسم الكيان الضعيف Dependent على شكل:',
+            options: [
+              'مستطيل مفرد، وعلاقته مع Employee معيّن مفرد',
+              'مستطيل مزدوج، وعلاقته المُعرِّفة (Identifying Relationship) معيّن مزدوج',
+              'شكل بيضوي مزدوج، وعلاقته معيّن مزدوج',
+              'مستطيل متقطع، وله مفتاح أساسي مستقل مسطّر بخط متصل'
+            ],
+            correct: 1,
+            hint: 'في مخططات ERD نستخدم الإطارات المزدوجة لتمييز الاعتماد الوجودي للكيان الضعيف وعلاقته المُعرِّفة.',
+            explanation: 'الكيان الضعيف يُرسم بمستطيل مزدوج وعلاقته المُعرِّفة بمُعيَّن مزدوج.'
+          },
+          {
+            lecture: 'المحاضرة 3',
+            q: 'وفق خوارزمية التحويل (Mapping) لعلاقة ثنائية 1:1 بأسلوب المفتاح الأجنبي بين كيانين، أيّهما يُفضَّل أن نضع فيه المفتاح الأجنبي؟',
+            options: [
+              'الكيان الذي يملك مشاركة جزئية (Partial Participation)',
+              'الكيان الذي يملك مشاركة كلية (Total Participation)',
+              'ننشئ علاقة ثالثة جديدة تضم مفتاحي الكيانين',
+              'نضع المفتاح الأجنبي في كلا الكيانين إلزامياً'
+            ],
+            correct: 1,
+            hint: 'نختار الجهة التي تقلّل عدد القيم الفارغة NULL في الجدول الناتج.',
+            explanation: 'في علاقة 1:1 يُفضَّل وضع المفتاح الأجنبي في جهة المشاركة الكلية.'
+          },
+          {
+            lecture: 'المحاضرة 3',
+            q: 'عند تحويل الصفة متعددة القيم Location التابعة للكيان Department إلى النموذج العلائقي، ما هو المفتاح الأساسي للجدول الجديد DEPT_LOCATIONS؟',
+            options: [
+              'DNUMBER فقط',
+              'DLOCATION فقط',
+              'تركيب DNUMBER وDLOCATION معاً',
+              'يتم تجاهل الصفة ولا يُنشأ لها جدول'
+            ],
+            correct: 2,
+            hint: 'قد يملك القسم الواحد عدة مواقع، وقد يشترك أكثر من قسم في نفس المدينة.',
+            explanation: 'في تحويل الصفة متعددة القيم يتكوّن المفتاح الأساسي من تركيب الصفة مع مفتاح الكيان المالك.'
+          },
+          {
+            lecture: 'المحاضرة 4',
+            q: 'عند بناء قاعدة بيانات COMPANY في pgAdmin 4، لماذا نُؤجّل إضافة المفتاح الأجنبي department.mgrssn -> employee.ssn إلى ما بعد إدخال بيانات الموظفين؟',
+            options: [
+              'لأن pgAdmin 4 لا يدعم المفاتيح الأجنبية على الأعمدة النصية',
+              'لوجود اعتماد دائري (Circular reference) بين DEPARTMENT وEMPLOYEE',
+              'لأن عمود mgrssn يأخذ النوع integer بينما ssn يأخذ date',
+              'لأن المفتاح الأجنبي لا يُضاف إلا بعد تشغيل أداة ERD Tool'
+            ],
+            correct: 1,
+            hint: 'الموظف يحتاج قسماً موجوداً (dno)، والقسم يحتاج مديراً موجوداً من جدول الموظفين (mgrssn).',
+            explanation: 'وجود اعتماد دائري بين القسم ومديره يفرض تأجيل FK إلى ما بعد إدخال الموظفين.'
+          },
+          {
+            lecture: 'المحاضرة 5',
+            q: 'في لغة DQL، أي استعلام صحيح لإظهار بيانات الموظفين الذين يتبعون للقسم 1 أو 4، ولا يملكون عنواناً مسجلاً؟',
+            options: [
+              'select * from EMPLOYEE where dno in (1, 4) and address = null',
+              'select * from EMPLOYEE where dno = 1 or dno = 4 and address is null',
+              'select * from EMPLOYEE where (dno = 1 or dno = 4) and address is null',
+              'select * from EMPLOYEE where dno between 1 and 4 and address is not null'
+            ],
+            correct: 2,
+            hint: 'انتبه لفخّين معاً: أولوية المعاملات المنطقية (AND قبل OR)، وكيفية فحص القيمة الفارغة في SQL.',
+            explanation: 'أولوية AND تسبق OR لذا تلزم الأقواس، وفحص الفراغ يكون بـ IS NULL وليس = null.'
+          },
+          {
+            lecture: 'المحاضرة 5',
+            q: "ما وظيفة النمط like '[^a-h]%' عند استخدامه في عبارة WHERE؟",
+            options: [
+              'يبحث عن النصوص التي تبدأ بأي حرف من a إلى h',
+              'يبحث عن النصوص التي لا تبدأ بأي حرف من a إلى h',
+              'يبحث عن النصوص التي تنتهي بالحرف a أو h',
+              'يبحث عن النصوص التي طولها محرفان فقط هما a وh'
+            ],
+            correct: 1,
+            hint: 'ركّز على دور الرمز ^ عندما يوضع في بداية الأقواس المربعة داخل نمط LIKE.',
+            explanation: 'الرمز ^ داخل الأقواس المربعة في LIKE يفيد النفي والاستثناء.'
+          },
+          {
+            lecture: 'المحاضرة 6',
+            q: 'ما ناتج تنفيذ الاستعلام التالي: select COUNT(*), COUNT(address) from EMPLOYEE علماً أن الجدول يحوي 8 موظفين، وأحدهم عنوانه NULL؟',
+            options: [
+              '8 و 8',
+              '7 و 7',
+              '8 و 7',
+              'خطأ نحوي لأنه لا يجوز وضع دالتي تجميع معاً'
+            ],
+            correct: 2,
+            hint: 'فرّق بين عدّ الصفوف كاملةً بـ (*) وبين عدّ القيم غير الفارغة في عمود محدد.',
+            explanation: 'دالة COUNT(*) تعد كل الصفوف (8) بينما COUNT(address) تتجاهل قيمة NULL (7).'
+          },
+          {
+            lecture: 'المحاضرة 6',
+            q: 'أي استعلام صحيح لإظهار رقم القسم ومجموع رواتبه، للأقسام التي يقل مجموع رواتبها عن 100000؟',
+            options: [
+              'select dno, SUM(salary) as s from EMPLOYEE group by dno having s < 100000',
+              'select dno, SUM(salary) from EMPLOYEE where SUM(salary) < 100000 group by dno',
+              'select dno, SUM(salary) from EMPLOYEE group by dno having SUM(salary) < 100000',
+              'select dno, SUM(salary) from EMPLOYEE group by SUM(salary) having SUM(salary) < 100000'
+            ],
+            correct: 2,
+            hint: 'تذكّر متى تُنفذ HAVING مقارنةً بـ SELECT، وهل تقبل WHERE دوال التجميع.',
+            explanation: 'شرط التجميع يوضع في HAVING ولا يُسمح فيه بالاسم المستعار s.'
+          },
+          {
+            lecture: 'المحاضرة 6',
+            q: "ما ناتج تنفيذ الاستعلام: select LEFT('Database', 4), RIGHT('Database', 3)؟",
+            options: [
+              "'Data' و 'ase'",
+              "'Data' و 'bas'",
+              "'atab' و 'ase'",
+              "'D' و 'e'"
+            ],
+            correct: 0,
+            hint: 'عدّ 4 محارف من بداية الكلمة يساراً، و3 محارف من نهايتها يميناً.',
+            explanation: 'LEFT(..., 4) تقتطع أول 4 محارف من اليسار وRIGHT(..., 3) آخر 3 من اليمين.'
+          },
+          {
+            lecture: 'المحاضرة 7',
+            q: 'لإظهار أسماء الموظفين مع أسماء التابعين لهم، مع ضمان ظهور جميع الموظفين حتى لو لم يكن لديهم تابعون، أي استعلام نكتب؟',
+            options: [
+              'select fname, dependent_name from EMPLOYEE e inner join DEPENDENT d on e.ssn = d.essn',
+              'select fname, dependent_name from EMPLOYEE e left join DEPENDENT d on e.ssn = d.essn',
+              'select fname, dependent_name from EMPLOYEE e right join DEPENDENT d on e.ssn = d.essn',
+              'select fname, dependent_name from EMPLOYEE e cross join DEPENDENT d'
+            ],
+            correct: 1,
+            hint: 'حدّد أي جدول كُتب على يسار كلمة الربط (EMPLOYEE)، وما نوع الربط الذي يحافظ على جميع صفوفه.',
+            explanation: 'LEFT JOIN يحتفظ بكل صفوف الجدول الأيسر (EMPLOYEE) حتى دون مقابل.'
+          },
+          {
+            lecture: 'المحاضرة 7',
+            q: 'أي عبارة غير صحيحة عند استخدام عامل التوحيد UNION بين استعلامين؟',
+            options: [
+              'يجب تساوي عدد الأعمدة في كلا الاستعلامين',
+              'الحالة الافتراضية لـ UNION تُبقي السجلات المكررة دون حذف',
+              'يجب أن تتوافق أنواع البيانات بالترتيب بين الاستعلامين',
+              'أسماء أعمدة النتيجة النهائية تُؤخذ من الاستعلام الأول'
+            ],
+            correct: 1,
+            hint: 'قارن السلوك الافتراضي لـ UNION وحده مع UNION ALL.',
+            explanation: 'الحالة الافتراضية لـ UNION هي DISTINCT أي تحذف السجلات المكررة.'
+          },
+          {
+            lecture: 'المحاضرة 8',
+            q: 'أي استعلام يكافئ تماماً الشرط: where salary > any (select salary from EMPLOYEE where dno = 4)؟',
+            options: [
+              'where salary > (select MAX(salary) from EMPLOYEE where dno = 4)',
+              'where salary > (select MIN(salary) from EMPLOYEE where dno = 4)',
+              'where salary > (select AVG(salary) from EMPLOYEE where dno = 4)',
+              'where salary = (select MIN(salary) from EMPLOYEE where dno = 4)'
+            ],
+            correct: 1,
+            hint: 'لكي يكون راتبك أكبر من "واحد على الأقل" في القائمة، يكفي أن يتجاوز أصغر قيمة فيها.',
+            explanation: '> ANY تعني أكبر من قيمة واحدة على الأقل أي أكبر من MIN.'
+          },
+          {
+            lecture: 'المحاضرة 8',
+            q: 'ما الذي يميّز الاستعلام التالي: select fname from EMPLOYEE e where salary > (select AVG(salary) from EMPLOYEE inner_e where inner_e.dno = e.dno)؟',
+            options: [
+              'هو Nested Subquery يُنفذ فيه الاستعلام الداخلي مرة واحدة فقط',
+              'هو Correlated Subquery يُعاد تنفيذ الداخلي فيه لكل صف من الخارجي',
+              'الاستعلام خاطئ لتكرار الجدول EMPLOYEE',
+              'الاستعلام يعيد أسماء الموظفين الذين راتبهم أعلى من معدل الشركة كلها'
+            ],
+            correct: 1,
+            hint: 'لاحظ استخدام e.dno داخل الاستعلام الفرعي؛ هذا يعني أن الداخلي لا يمكنه العمل بمعزل عن الخارجي.',
+            explanation: 'إشارة الداخلي لعمود من الخارجي (e.dno) تجعله Correlated Subquery يتكرر لكل صف.'
+          },
+          {
+            lecture: 'المحاضرة 9',
+            q: 'بفرض أن ssn له خاصية identity وage عمود محسوب في جدول Employees، أي تعليمة إدخال ستعمل بنجاح؟',
+            options: [
+              "insert into Employees(ssn, lastname) values(10, 'ali')",
+              "insert into Employees(lastname, age) values('ali', 25)",
+              "insert into Employees(lastname, birthday) values('ali', '01-01-1995')",
+              "insert into Employees values('ali', '01-01-1995')"
+            ],
+            correct: 2,
+            hint: 'استبعد أي تعليمة تحاول تمرير قيمة صريحة لعمود ترقيم تلقائي أو عمود محسوب.',
+            explanation: 'لا يجوز تمرير قيم لعمود identity أو محسوب، بينما تُترك القيم الاختيارية أو الافتراضية.'
+          },
+          {
+            lecture: 'المحاضرة 10',
+            q: 'عند تعديل حجم ملف بيانات في قاعدة موجودة باستخدام ALTER DATABASE ... MODIFY FILE، ما الشرط الصحيح؟',
+            options: [
+              'يجب أن يكون الحجم الجديد أكبر من الحجم الحالي وإلا يعطي خطأً',
+              'يمكن تصغير الحجم لأي قيمة أكبر من الصفر',
+              'يجب تحديد المسار الفيزيائي FILENAME بدلاً من الاسم المنطقي NAME',
+              'لا يمكن تعديل حجم ملف السجل .ldf أبداً'
+            ],
+            correct: 0,
+            hint: 'تعليمة MODIFY FILE مخصصة لتوسيع حجم الملف وليس تقليصه.',
+            explanation: 'MODIFY FILE لا تقبل إلا تكبير الحجم لقيمة أكبر من الحالية.'
+          },
+          {
+            lecture: 'المحاضرة 10',
+            q: 'في أي حالة من الحالات التالية يُمنع تعديل مواصفات حقل عبر ALTER TABLE ... ALTER COLUMN؟',
+            options: [
+              'حقل نصي عادي نريد زيادة طوله من 20 إلى 30',
+              'حقل يقبل NULL ونريد جعله NOT NULL',
+              'حقل محسوب (Computed Column) أو يشارك في حساب حقل آخر',
+              'حقل عليه قيد UNIQUE ونريد زيادة حجمه فقط'
+            ],
+            correct: 2,
+            hint: 'الأعمدة التي تعتمد قيمتها على معادلة مشتقة مقيدة جداً عند التعديل.',
+            explanation: 'يُمنع تعديل الأعمدة المحسوبة أو المشاركة في حساب عمود آخر عبر ALTER COLUMN.'
+          },
+          {
+            lecture: 'المحاضرة 11',
+            q: 'أي تعليمة صحيحة لإضافة قيد مفتاح أجنبي على حقل dno في جدول Employees يشير إلى department(dnumber) مع حذف السجلات المرتبطة تلقائياً عند حذف القسم؟',
+            options: [
+              'alter table Employees add constraint fk1 foreign key(dno) references department(dnumber) on delete set null',
+              'alter table Employees add constraint fk1 foreign key(dno) references department(dnumber) on delete cascade',
+              'alter table Employees add constraint fk1 primary key(dno) references department(dnumber) on delete cascade',
+              'alter table Employees add foreign key(dno) to department(dnumber) cascade'
+            ],
+            correct: 1,
+            hint: 'ابحث عن الصيغة الكاملة الصحيحة مع خيار الحذف المتسلسل CASCADE.',
+            explanation: 'الخيار ON DELETE CASCADE يحذف السجلات المرتبطة تلقائياً عند حذف السجل الأب.'
+          }
+        ]
+      },
+      {
+        id: 2,
+        numeral: '02',
+        spanClass: 'span-5',
+        title: 'النموذج الثاني — التحويل العلائقي ودوال التواريخ والقيود',
+        meta: '18 سؤالاً · 20 دقيقة · المحاضرات 1–11',
+        focusTags: ['DATENAME', 'NOT EXISTS', 'FILEGROWTH', 'UNIQUE vs PK'],
+        questions: [
+          {
+            lecture: 'المحاضرة 1',
+            q: 'عند تثبيت SQL Server 2022 Express والاتصال به عبر SSMS في المختبر، ما هي الإعدادات الافتراضية للاتصال الأول؟',
+            options: [
+              'نوع التثبيت Custom واسم السيرفر localhost:5432',
+              'نوع التثبيت Basic واسم السيرفر localhost\\SQLEXPRESS مع Windows Authentication',
+              'نوع التثبيت Download Media واسم السيرفر postgres',
+              'نوع التثبيت Basic مع إلزامية SQL Server Authentication دائماً'
+            ],
+            correct: 1,
+            hint: 'في المختبر نختار التثبيت السريع Basic ونعتمد على مصادقة نظام ويندوز للنسخة Express.',
+            explanation: 'يُختار Basic في المختبر والاتصال بـ localhost\\SQLEXPRESS عبر Windows Authentication.'
+          },
+          {
+            lecture: 'المحاضرة 2',
+            q: 'في مخطط ERD للشركة، الصفة Number-of-employees في الكيان Department مرسومة بشكل بيضوي متقطع لأنها:',
+            options: [
+              'صفة متعددة القيم (Multivalued Attribute)',
+              'صفة مركبة (Composite Attribute)',
+              'صفة مشتقة (Derived Attribute) تُحسب من عدد الموظفين',
+              'مفتاح جزئي (Partial Key)'
+            ],
+            correct: 2,
+            hint: 'عدد موظفي القسم لا يُخزن يدوياً عادةً بل يُستنتج من السجلات المرتبطة.',
+            explanation: 'الشكل البيضوي المتقطع يمثل الصفة المشتقة التي تُحسب من بيانات أخرى.'
+          },
+          {
+            lecture: 'المحاضرة 3',
+            q: 'عند تحويل علاقة ثنائية 1:N (مثل علاقة Works-For بين Department جهة 1 وEmployee جهة N) إلى النموذج العلائقي:',
+            options: [
+              'ندرج المفتاح الأساسي لـ Employee كمفتاح أجنبي في Department',
+              'ندرج المفتاح الأساسي لـ Department كمفتاح أجنبي في Employee',
+              'ننشئ جدولاً ثالثاً يضم مفتاحي القسم والموظف معاً',
+              'ندمج الجدولين في جدول واحد دائماً'
+            ],
+            correct: 1,
+            hint: 'القاعدة الذهبية في 1:N: مفتاح جهة الواحد ينتقل إلى جهة المتعدد.',
+            explanation: 'في علاقة 1:N نضع مفتاح جهة 1 (Department) كمفتاح أجنبي في جهة N (Employee).'
+          },
+          {
+            lecture: 'المحاضرة 3',
+            q: 'عند تحويل علاقة M:N (مثل Works-on مع صفة Hours)، ما هو المفتاح الأساسي للجدول الجديد WORKS_ON؟',
+            options: [
+              'HOURS',
+              'ESSN فقط',
+              'اجتماع المفتاحين ESSN وPNO معاً كمفتاح أساسي مركب',
+              'مفتاح تسلسلي جديد فقط دون مفاتيح أجنبية'
+            ],
+            correct: 2,
+            hint: 'الموظف يعمل في عدة مشاريع، والمشروع يضم عدة موظفين؛ فما الثنائي الفريد؟',
+            explanation: 'في علاقة M:N يجتمع مفتاحا الكيانين المشاركين لتشكيل المفتاح الأساسي المركب للجدول الجديد.'
+          },
+          {
+            lecture: 'المحاضرة 4',
+            q: 'لماذا يُنصح في pgAdmin 4 باختيار النوع character varying(9) بدلاً من integer لحقول SSN وMGRSSN وESSN؟',
+            options: [
+              'لأن PostgreSQL لا يدعم نوع integer في المفاتيح الأساسية',
+              'لأنها معرّفات وليست أرقاماً حسابية وقد تبدأ بصفر',
+              'لأن نوع integer لا يقبل الفهرسة في pgAdmin 4',
+              'لأن character varying(9) يولّد الأرقام تلقائياً'
+            ],
+            correct: 1,
+            hint: 'ماذا يحدث للرقم 012345678 إذا خُزّن في عمود من نوع integer؟',
+            explanation: 'المعرّفات مثل SSN قد تبدأ بصفر وليست للحساب، لذا يُفضّل النوع النصي.'
+          },
+          {
+            lecture: 'المحاضرة 5',
+            q: 'ما وظيفة الاستعلام: select top(1) * from EMPLOYEE where dno = 1 order by salary desc؟',
+            options: [
+              'يعرض جميع موظفي القسم 1 مرتبين تصاعدياً',
+              'يعرض بيانات الموظف ذي الراتب الأعلى في القسم رقم 1',
+              'يعرض بيانات الموظف ذي الراتب الأدنى في القسم رقم 1',
+              'يعرض أول موظف أُدخل في الجدول دون النظر للراتب'
+            ],
+            correct: 1,
+            hint: 'الترتيب التنازلي DESC يضع القيمة الأكبر في الصف الأول ثم يأخذ top(1) ذلك الصف.',
+            explanation: 'الترتيب التنازلي للراتب مع top(1) وشرط dno = 1 يعيد أعلى راتب في القسم الأول.'
+          },
+          {
+            lecture: 'المحاضرة 5',
+            q: 'أي تعليمة صحيحة لإظهار أسماء الموظفين دون تكرار باستخدام المعامل DISTINCT؟',
+            options: [
+              'select fname distinct from EMPLOYEE',
+              'select distinct fname from EMPLOYEE',
+              'select unique fname from EMPLOYEE',
+              'select all distinct fname from EMPLOYEE'
+            ],
+            correct: 1,
+            hint: 'راجع الموضع النحوي الدقيق لكلمة DISTINCT بالنسبة لـ SELECT واسم العمود.',
+            explanation: 'تأتي DISTINCT بعد كلمة SELECT مباشرة لحذف التكرارات.'
+          },
+          {
+            lecture: 'المحاضرة 6',
+            q: 'أي دالة مما يلي تُستخدم لاستخراج اسم اليوم أو الشهر كنص (وليس رقماً) من تاريخ معين؟',
+            options: [
+              'DATEPART(month, getdate())',
+              'MONTH(getdate())',
+              'DATENAME(month, getdate())',
+              "DATEDIFF(month, '20200101', getdate())"
+            ],
+            correct: 2,
+            hint: 'انظر إلى اسم الدالة نفسه: جزء رقمي (PART) أم اسم نصي (NAME)؟',
+            explanation: 'DATENAME تعيد اسم الجزء المطلوب كنص بينما DATEPART وMONTH تعيدانه رقماً.'
+          },
+          {
+            lecture: 'المحاضرة 6',
+            q: 'في الاستعلام select dno, max(salary) as max_sal from EMPLOYEE group by dno order by max_sal، لماذا نجح استخدام max_sal في ORDER BY؟',
+            options: [
+              'لأن ORDER BY يُنفذ بعد SELECT التي عرّفت الاسم المستعار',
+              'لأن ORDER BY يُنفذ قبل GROUP BY',
+              'لأن كلمة as تجعل الاسم المستعار مرئياً قبل FROM',
+              'لأن الدالة max لا تحتاج إلى GROUP BY'
+            ],
+            correct: 0,
+            hint: 'استعد ترتيب التنفيذ المنطقي للاستعلام: أين تقع ORDER BY بالنسبة لـ SELECT؟',
+            explanation: 'ORDER BY هي آخر مرحلة تنفيذ وتأتي بعد SELECT فترى الأسماء المستعارة.'
+          },
+          {
+            lecture: 'المحاضرة 6',
+            q: "ما ناتج تنفيذ الاستعلام: select SUBSTRING('SQLServer', 4, 3)؟",
+            options: ["'SQL'", "'Ser'", "'erv'", "'LSe'"],
+            correct: 1,
+            hint: 'في SQL يبدأ فهرسة المحارف من 1 وليس 0؛ ابدأ من المحرف الرابع وعدّ 3 محارف.',
+            explanation: "يبدأ العد من 1 (S=1, Q=2, L=3, S=4) فيقتطع 3 محارف من الرابع فتنتج 'Ser'."
+          },
+          {
+            lecture: 'المحاضرة 7',
+            q: 'لإظهار أسماء الموظفين الذين ليس لديهم أي مشاريع مسجلة في WORKS_ON باستخدام الربط، أي استعلام صحيح؟',
+            options: [
+              'select fname from EMPLOYEE e join WORKS_ON w on e.ssn = w.essn where w.essn is null',
+              'select fname from EMPLOYEE e left join WORKS_ON w on e.ssn = w.essn where w.essn is null',
+              'select fname from EMPLOYEE e right join WORKS_ON w on e.ssn = w.essn where w.essn is null',
+              'select fname from EMPLOYEE e full join WORKS_ON w on e.ssn = w.essn'
+            ],
+            correct: 1,
+            hint: 'نحتاج أولاً لإبقاء كل الموظفين حتى دون مشاريع، ثم ترشيح الصفوف التي ظهر مقابلها فارغاً.',
+            explanation: 'LEFT JOIN مع where w.essn is null يصطاد الموظفين الذين لا مقابل لهم في WORKS_ON.'
+          },
+          {
+            lecture: 'المحاضرة 7',
+            q: 'إذا كان جدول DEPARTMENT يحوي 3 صفوف، وجدول PROJECT يحوي 6 صفوف، فكم صفاً ينتج عن الاستعلام select * from DEPARTMENT, PROJECT (بدون WHERE)؟',
+            options: ['3 صفوف', '6 صفوف', '9 صفوف', '18 صفاً (ضرب ديكارتي)'],
+            correct: 3,
+            hint: 'نسيان شرط الربط يقرن كل صف من الجدول الأول بكل صف من الجدول الثاني.',
+            explanation: 'ذكر جدولين بفاصلة دون شرط ربط ينتج ضرباً ديكارتياً (3 × 6 = 18 صفاً).'
+          },
+          {
+            lecture: 'المحاضرة 8',
+            q: 'أي استعلام مما يلي يعيد أسماء الأقسام التي لا يعمل فيها أي موظف؟',
+            options: [
+              'select dname from DEPARTMENT d where exists (select * from EMPLOYEE e where e.dno = d.dnumber)',
+              'select dname from DEPARTMENT d where not exists (select * from EMPLOYEE e where e.dno = d.dnumber)',
+              'select dname from DEPARTMENT d where d.dnumber = (select dno from EMPLOYEE)',
+              'select dname from DEPARTMENT d where d.dnumber > any (select dno from EMPLOYEE)'
+            ],
+            correct: 1,
+            hint: 'نبحث عن غياب أي سجل مطابق في جدول الموظفين لهذا القسم.',
+            explanation: 'NOT EXISTS تعيد TRUE فقط عندما لا يوجد أي صف مطابق في الاستعلام الداخلي.'
+          },
+          {
+            lecture: 'المحاضرة 8',
+            q: 'في أي عبارة من عبارات جملة SELECT لا يُسمح بوضع الاستعلام الجزئي (Subquery)؟',
+            options: [
+              'في لائحة الأعمدة select_list',
+              'في عبارة FROM كجدول مؤقت',
+              'في عبارة WHERE أو HAVING',
+              'يُسمح به في جميع العبارات الثلاث السابقة'
+            ],
+            correct: 3,
+            hint: 'فكّر بمرونة الاستعلامات الفرعية: هل تقتصر على WHERE أم تُستخدم كقيمة مفردة وكجدول مشتق أيضاً؟',
+            explanation: 'يمكن استخدام Subquery في select_list وفي FROM وفي WHERE/HAVING.'
+          },
+          {
+            lecture: 'المحاضرة 9',
+            q: 'ماذا يحدث عند تنفيذ التعليمة: delete from Employees (بدون كتابة عبارة WHERE)؟',
+            options: [
+              'يُرفض التنفيذ بخطأ نحوي',
+              'يُحذف أول سجل فقط من الجدول',
+              'تُحذف جميع سجلات الجدول مع بقاء بنية الجدول موجودة',
+              'يُحذف الجدول وبنيته كاملةً من قاعدة البيانات (مثل DROP TABLE)'
+            ],
+            correct: 2,
+            hint: 'DELETE تنتمي إلى DML وتتعامل مع البيانات (الصفوف) لا مع بنية الجدول نفسه.',
+            explanation: 'DELETE بدون WHERE تمسح كل الصفوف لكنها تُبقي هيكل الجدول قائماً (بخلاف DROP).'
+          },
+          {
+            lecture: 'المحاضرة 10',
+            q: 'عند إنشاء قاعدة بيانات بحجم ابتدائي 10MB ونسبة تزايد FILEGROWTH = 20%، كم يصبح حجم الملف بعد الامتلاء والتزايد مرتين متتاليتين؟',
+            options: ['14MB', '14.4MB', '12MB', '20MB'],
+            correct: 1,
+            hint: 'التزايد النسبي يُحسب في المرة الثانية من الحجم الجديد بعد التزايد الأول وليس من الحجم الابتدائي!',
+            explanation: 'التزايد الأول: 10 + 20% = 12MB، والتزايد الثاني: 12 + 20% = 14.4MB.'
+          },
+          {
+            lecture: 'المحاضرة 10',
+            q: 'في تعليمة CREATE TABLE، أي عبارة صحيحة بشأن العمود المحسوب (Computed Column)؟',
+            options: [
+              'نحدد له نوع البيانات int قبل كلمة as',
+              'يمكن أن يعتمد في معادلته على أعمدة من جدول آخر',
+              'يُشتق من أعمدة نفس الجدول حصراً ولا يُمرّر له قيمة في INSERT',
+              'يمكن تعديله لاحقاً باستخدام ALTER COLUMN'
+            ],
+            correct: 2,
+            hint: 'العمود المحسوب يأخذ نوعه تلقائياً من التعبير ولا يقرأ من جداول خارجية.',
+            explanation: 'العمود المحسوب يعتمد على أعمدة نفس الجدول حصراً ولا يقبل إدخالاً يدوياً.'
+          },
+          {
+            lecture: 'المحاضرة 11',
+            q: 'أي عبارة صحيحة تماماً عند مقارنة القيد UNIQUE بالقيد PRIMARY KEY؟',
+            options: [
+              'كلاهما لا يقبل القيمة NULL إطلاقاً',
+              'قيد UNIQUE يقبل قيمة NULL لمرة واحدة فقط، ويمكن تكراره على عدة أعمدة في الجدول نفسه',
+              'قيد PRIMARY KEY يمكن أن يقبل NULL لمرة واحدة فقط',
+              'الجدول الواحد يملك قيد UNIQUE واحداً فقط كحد أقصى'
+            ],
+            correct: 1,
+            hint: 'جدول واحد له مفتاح أساسي واحد لا يقبل NULL؛ قارن ذلك بسلوك قيد UNIQUE في SQL Server.',
+            explanation: 'يقبل UNIQUE قيمة NULL واحدة فقط ويمكن وجود أكثر من حقل UNIQUE في الجدول.'
+          }
+        ]
+      },
+      {
+        id: 3,
+        numeral: '03',
+        spanClass: 'span-5',
+        title: 'النموذج الثالث — أولويات المنطق، الترابط، والفهارس',
+        meta: '18 سؤالاً · 20 دقيقة · المحاضرات 1–11',
+        focusTags: ['NOT / AND / OR', 'ISNULL', 'INSERT SELECT', 'sp_helpconstraint'],
+        questions: [
+          {
+            lecture: 'المحاضرة 1',
+            q: 'أثناء تثبيت PostgreSQL في المختبر، طلب المثبت تعيين كلمة مرور؛ هذه كلمة المرور تخص:',
+            options: [
+              'حساب مستخدم Windows الحالي',
+              'حساب المستخدم الأعلى (Superuser) لقاعدة البيانات postgres',
+              'برنامج SQL Server Management Studio',
+              'أداة Stack Builder فقط'
+            ],
+            correct: 1,
+            hint: 'هذه الكلمة ستحتاجها لاحقاً عند الاتصال بالخادم داخل pgAdmin 4.',
+            explanation: 'كلمة المرور أثناء تثبيت PostgreSQL تخص المستخدم الأعلى postgres وليست لـ Windows.'
+          },
+          {
+            lecture: 'المحاضرة 2',
+            q: 'في مخطط ERD لقاعدة الشركة، تُعد الصفة Name في الكيان Employee مثالاً على:',
+            options: [
+              'صفة مشتقة (Derived Attribute)',
+              'صفة متعددة القيم (Multivalued Attribute)',
+              'صفة مركبة (Composite Attribute) تتفرع إلى FName وMinit وLName',
+              'مفتاح جزئي (Partial Key)'
+            ],
+            correct: 2,
+            hint: 'هي صفة واحدة تتجزأ إلى أجزاء أصغر ذات معنى مستقل.',
+            explanation: 'الصفة Name في Employee صفة مركبة تتفرع إلى FName وMinit وLName.'
+          },
+          {
+            lecture: 'المحاضرة 3',
+            q: 'عند تحويل كيان ضعيف W (له مفتاح جزئي Partial Key وكيان مالك E) إلى النموذج العلائقي، ما هو المفتاح الأساسي للعلاقة الناتجة؟',
+            options: [
+              'المفتاح الجزئي للكيان الضعيف W وحده',
+              'المفتاح الأساسي للكيان المالك E وحده',
+              'تركيب المفتاح الأساسي للكيان المالك E مع المفتاح الجزئي للكيان الضعيف W',
+              'أي صفة بسيطة أخرى من صفات W'
+            ],
+            correct: 2,
+            hint: 'المفتاح الجزئي لا يميّز الكيان الضعيف إلا بالاقتران مع الكيان المالك له.',
+            explanation: 'المفتاح الأساسي للكيان الضعيف هو تركيب مفتاح الكيان المالك مع المفتاح الجزئي.'
+          },
+          {
+            lecture: 'المحاضرة 4',
+            q: 'في PostgreSQL، إذا أنشأت جدولاً أو عموداً باسم EMPLOYEE دون وضعه بين علامتي اقتباس، فكيف يتعامل معه النظام داخلياً؟',
+            options: [
+              'يرفض الاسم ويعطي خطأً نحوياً',
+              'يحوّله تلقائياً إلى أحرف صغيرة (employee)',
+              'يضيف له البادئة N تلقائياً',
+              'يحتفظ به بأحرف كبيرة حصراً ويمنع الاستعلام عنه بأحرف صغيرة'
+            ],
+            correct: 1,
+            hint: 'يشتهر PostgreSQL بطيّ الأسماء غير المقتبسة (Identifier Folding) إلى حالة واحدة.',
+            explanation: 'يحوّل PostgreSQL أسماء الجداول والأعمدة غير المقتبسة إلى أحرف صغيرة تلقائياً.'
+          },
+          {
+            lecture: 'المحاضرة 4',
+            q: 'عند إدخال بيانات في جدول عبر شبكة pgAdmin (View/Edit Data)، كيف نُدخل القيمة الفارغة NULL في عمود نصي بشكل صحيح؟',
+            options: [
+              'نكتب كلمة NULL داخل الخلية',
+              "نكتب علامتي تنصيص 'NULL'",
+              'نترك الخلية على [null] أو نستخدم خيار Set NULL',
+              'نكتب الرقم 0 داخل الخلية'
+            ],
+            correct: 2,
+            hint: 'كتابة أحرف داخل خلية نصية يجعلها سلسلة نصية عادية وليس غياباً للقيمة.',
+            explanation: 'كتابة NULL كنص تخزنها كسلسلة نصية؛ لذا نتركها [null] أو نستخدم Set NULL.'
+          },
+          {
+            lecture: 'المحاضرة 5',
+            q: 'أي من التعبيرات التالية له الأولوية الأعلى في التنفيذ داخل عبارة WHERE؟',
+            options: [
+              'OR ثم AND ثم NOT',
+              'AND ثم OR ثم NOT',
+              'NOT ثم AND ثم OR',
+              'تُنفذ من اليمين إلى اليسار دائماً دون أولوية'
+            ],
+            correct: 2,
+            hint: 'النفي الأحادي يسبق الوصل، والوصل يسبق الفصل.',
+            explanation: 'أولوية المعاملات المنطقية هي NOT أولاً، ثم AND، ثم OR.'
+          },
+          {
+            lecture: 'المحاضرة 5',
+            q: 'ما ناتج الشرط where salary between 5000 and 10000؟',
+            options: [
+              'يسترجع الرواتب الأكبر تماماً من 5000 والأصغر تماماً من 10000',
+              'يسترجع الرواتب من 5000 إلى 10000 شاملةً الحدين (5000 و10000)',
+              'يسترجع الرواتب خارج المجال [5000, 10000]',
+              'يعطي خطأً نحوياً لأن BETWEEN تُستخدم مع التواريخ فقط'
+            ],
+            correct: 1,
+            hint: 'هل المجال في BETWEEN مفتوح أم مغلق عند الطرفين؟',
+            explanation: 'المعامل BETWEEN يفحص وقوع القيمة ضمن المجال شاملاً القيمة الأولى والثانية.'
+          },
+          {
+            lecture: 'المحاضرة 6',
+            q: "ما ناتج تنفيذ الدالة ISNULL('Damascus', 'Unknown') في SQL Server؟",
+            options: ["'Unknown'", "'Damascus'", 'NULL', '0'],
+            correct: 1,
+            hint: 'متى تلجأ دالة ISNULL إلى إرجاع القيمة البديلة (الوسيط الثاني)؟',
+            explanation: 'دالة ISNULL تعيد الوسيط الثاني فقط إذا كان الأول NULL، وإلا تعيد قيمة الأول نفسها.'
+          },
+          {
+            lecture: 'المحاضرة 6',
+            q: 'أي دالتين متعاكستين في السلاسل النصية تعيدان ترميز الآسكي للمحرف والمحرف المقابل للترميز على الترتيب؟',
+            options: ['UPPER وLOWER', 'LEFT وRIGHT', 'ASCII وCHAR', 'STR وSUBSTRING'],
+            correct: 2,
+            hint: 'راجع الترتيب المطلوب في السؤال: أولاً دالة الترميز، وثانياً دالة المحرف.',
+            explanation: 'ASCII تعيد ترميز الآسكي للمحرف، وCHAR تعيد المحرف المقابل للترميز.'
+          },
+          {
+            lecture: 'المحاضرة 7',
+            q: 'في قاعدة الشركة، عند إعطاء اسم مستعار للجدول في استعلام الربط مثل EMPLOYEE e، ما القاعدة الصحيحة؟',
+            options: [
+              'يمكن استخدام e.fname وEMPLOYEE.lname معاً في نفس الاستعلام',
+              'يجب استخدام الاسم المستعار e دائماً في ذلك الاستعلام ولا يجوز خلطه بالاسم الحقيقي',
+              'الاسم المستعار يُكتب بعد كلمة ON فقط',
+              'استخدام الاسم المستعار ممنوع في INNER JOIN'
+            ],
+            correct: 1,
+            hint: 'بمجرد تعريف الاسم المستعار في FROM، يختفي الاسم الأصلي في نطاق ذلك الاستعلام.',
+            explanation: 'عند إعطاء اسم مستعار للجدول يجب استخدامه دائماً في الاستعلام وإلا تصبح العبارة خاطئة.'
+          },
+          {
+            lecture: 'المحاضرة 7',
+            q: 'ما النتيجة إذا كتبنا استعلام ربط بين جدولين باستخدام الكلمة JOIN وحدها دون تحديد نوعه (INNER أو OUTER)؟',
+            options: [
+              'ينفّذ المحرك ضرباً ديكارتياً (CROSS JOIN)',
+              'ينفّذ المحرك ربطاً داخلياً (INNER JOIN)',
+              'ينفّذ المحرك ربطاً خارجياً كاملاً (FULL OUTER JOIN)',
+              'يرفض المحرك الاستعلام لعدم تحديد نوع الربط'
+            ],
+            correct: 1,
+            hint: 'ما النوع الافتراضي الأشهر للربط في معيار SQL؟',
+            explanation: 'عند عدم ذكر نوع الربط يكون الربط الافتراضي هو الربط الداخلي INNER JOIN.'
+          },
+          {
+            lecture: 'المحاضرة 8',
+            q: 'إذا أردنا مقارنة عمود بقائمة قيم ناتجة عن استعلام جزئي يعيد أكثر من قيمة، أي عامل لا يجوز استخدامه بمفرده؟',
+            options: ['IN', '> ANY', '= (إشارة المساواة المباشرة وحدها)', '< ALL'],
+            correct: 2,
+            hint: 'معاملات المقارنة المفردة تتوقع قيمة وحيدة (Scalar) فقط من الاستعلام الفرعي.',
+            explanation: 'إذا أعاد الاستعلام الداخلي مجموعة قيم نستخدم IN أو ANY/ALL وليس = وحدها.'
+          },
+          {
+            lecture: 'المحاضرة 8',
+            q: 'أي عبارة تصف بدقة آلية تنفيذ الاستعلام المتداخل المترابط (Correlated Subquery)؟',
+            options: [
+              'يُنفذ الاستعلام الداخلي مرة واحدة فقط ثم يمرر نتيجته للخارجي',
+              'يأخذ الخارجي سجلاً ويمرره للداخلي، فينفذ الداخلي بالاعتماد عليه، ثم يعيد النتيجة للخارجي وهكذا لكل سجل',
+              'يُنفذ الخارجي كاملاً أولاً ثم يُحذف الداخلي',
+              'لا يمكن أن يحتوي الاستعلام الداخلي على إشارة لجدول الخارجي'
+            ],
+            correct: 1,
+            hint: 'فكّر بكلمة "مترابط": هناك حلقة تفاعل مستمرة بين كل صف خارجي والاستعلام الداخلي.',
+            explanation: 'في Correlated Subquery يمرر الخارجي كل سجل للداخلي ليُقيّم بالاعتماد عليه.'
+          },
+          {
+            lecture: 'المحاضرة 9',
+            q: 'لنسخ أعمدة محددة من جدول Employees إلى جدول Archive دفعة واحدة، أي تعليمة صحيحة؟',
+            options: [
+              'insert into Archive values (select ssn, fname from Employees)',
+              'insert into Archive select ssn, fname from Employees',
+              'insert into Archive select * from Employees (إذا كان Archive يحوي عمودين فقط)',
+              'copy into Archive from Employees'
+            ],
+            correct: 1,
+            hint: 'عند الإدخال من استعلام SELECT، هل نكتب كلمة VALUES أم نستبدلها بالاستعلام؟',
+            explanation: 'نسخ الأسطر بـ INSERT ... SELECT يُكتب بدون كلمة VALUES مع توافق الأعمدة.'
+          },
+          {
+            lecture: 'المحاضرة 10',
+            q: 'وفق شروط تعديل حقل في جدول موجود (ALTER TABLE ... ALTER COLUMN)، متى يُسمح بتعديل حقل له فهرس (Index)؟',
+            options: [
+              'لا يُسمح بتعديله مطلقاً',
+              'يُسمح للحقول النصية بشرط أن يكون الحجم الجديد أكبر أو يساوي الحجم القديم',
+              'يُسمح بتحويله إلى timestamp فقط',
+              'يُسمح بتصغير حجمه فقط'
+            ],
+            correct: 1,
+            hint: 'هناك استثناء عملي واحد يتعلق بتوسيع طول الأعمدة النصية دون المساس بالبيانات.',
+            explanation: 'الحقل المفهرس يُمنع تعديله إلا الحقول النصية بشرط أن يكون الحجم الجديد أكبر أو يساوي القديم.'
+          },
+          {
+            lecture: 'المحاضرة 10',
+            q: 'لحذف عمود address نهائياً من جدول Employees، ما هي الصيغة الصحيحة؟',
+            options: [
+              'delete column address from Employees',
+              'alter table Employees drop address',
+              'alter table Employees drop column address',
+              'drop column Employees.address'
+            ],
+            correct: 2,
+            hint: 'تعديل بنية الجدول يبدأ بـ ALTER TABLE ويتبعه تحديد صريح لكلمة COLUMN.',
+            explanation: 'حذف عمود من جدول موجود يتطلب ALTER TABLE ... DROP COLUMN <col>.'
+          },
+          {
+            lecture: 'المحاضرة 11',
+            q: 'عند إضافة قيد مفتاح أجنبي ذاتي (Self-referencing) في جدول Employees (يربط supperssn مع ssn)، ما الملاحظة العملية المهمة؟',
+            options: [
+              'لا يمكن إنشاء مفتاح أجنبي يشير إلى نفس الجدول',
+              'قد يتوجب إدخال سطر أولي في الجدول نعتمد عليه كمرجع قبل تعريف المفتاح الثانوي',
+              'يجب أن يكون الحقلان من نوع timestamp',
+              'يجب استخدام ON DELETE CASCADE إلزامياً'
+            ],
+            correct: 1,
+            hint: 'كيف سيشير أول موظف إلى مشرف موجود إن كان الجدول فارغاً والقيد لا يقبل NULL؟',
+            explanation: 'في الارتباط الذاتي قد يلزم إدخال سطر أولي كمرجع قبل تعريف المفتاح الثانوي.'
+          },
+          {
+            lecture: 'المحاضرة 11',
+            q: 'ما هي الإجرائية المخزنة التي نستخدمها لمعرفة حالة القيود (هل قيد CHECK معطّل أم لا) في جدول Employees؟',
+            options: [
+              'exec sp_bindrule Employees',
+              'exec sp_helpconstraint Employees',
+              'select * from constraint Employees',
+              'alter table Employees show constraints'
+            ],
+            correct: 1,
+            hint: 'تبدأ إجرائيات المساعدة والاستعلام عن بنية الكائنات في SQL Server بـ sp_help.',
+            explanation: 'تُستخدم الإجرائية exec sp_helpconstraint لمعرفة قيود الجدول وحالتها.'
+          }
+        ]
+      },
+      {
+        id: 4,
+        numeral: '04',
+        spanClass: 'span-7',
+        title: 'النموذج الرابع — أدوات pgAdmin، الأنماط، والقيود المستقلة',
+        meta: '18 سؤالاً · 20 دقيقة · المحاضرات 1–11',
+        focusTags: ['TOP PERCENT', '> ALL', 'NOCHECK CONSTRAINT', 'RULE vs CHECK'],
+        questions: [
+          {
+            lecture: 'المحاضرة 1',
+            q: 'في نافذة pgAdmin 4، ما هي الأداة التي نفتحها لكتابة وتنفيذ استعلام تجريبي سريع والتأكد من عمل السيرفر؟',
+            options: ['Stack Builder', 'Query Tool', 'Download Media', 'Tablespaces'],
+            correct: 1,
+            hint: 'هي الأداة المقابلة لـ New Query في SSMS.',
+            explanation: 'نستخدم Query Tool في pgAdmin (أو New Query في SSMS) لتنفيذ الاستعلامات.'
+          },
+          {
+            lecture: 'المحاضرة 2',
+            q: 'في مخطط ERD للشركة، العلاقة Supervision التي تربط الكيان Employee بنفسه هي علاقة:',
+            options: [
+              'علاقة ثنائية M:N',
+              'علاقة دائرية (تكرارية) بدرجة 1:N بين المشرف (1) والمرؤوس (N)',
+              'علاقة مُعرِّفة لكيان ضعيف',
+              'علاقة 1:1 بمشاركة كلية من الطرفين'
+            ],
+            correct: 1,
+            hint: 'المشرف الواحد يشرف على عدة موظفين، والموظف الواحد يتبع لمشرف مباشر واحد.',
+            explanation: 'علاقة Supervision تربط الموظف بالموظف وهي علاقة تكرارية بدرجة 1:N.'
+          },
+          {
+            lecture: 'المحاضرة 3',
+            q: 'عند تحويل علاقة ثنائية 1:N بين كيان T (في جهة 1) وكيان S (في جهة N)، وللعلاقة صفة بسيطة A، أين توضع الصفة A؟',
+            options: [
+              'في العلاقة T (جهة 1)',
+              'في العلاقة S (جهة N) مع المفتاح الأجنبي',
+              'في جدول ثالث مستقل للعلاقة فقط',
+              'تُحذف لأن العلاقات 1:N لا تقبل صفات'
+            ],
+            correct: 1,
+            hint: 'صفات العلاقة 1:N تتبع المفتاح الأجنبي دائماً أينما وُضع.',
+            explanation: 'في تحويل علاقة 1:N تُدرج صفات العلاقة البسيطة مع المفتاح الأجنبي في جهة N (S).'
+          },
+          {
+            lecture: 'المحاضرة 4',
+            q: 'عند إنشاء جدول له مفتاح أساسي مركب (مثل works_on) في واجهة pgAdmin 4، ما هي الطريقة الصحيحة؟',
+            options: [
+              'تفعيل زر Primary Key بجانب كل عمود من العمودين منفرداً',
+              'إنشاء قيد Primary Key واحد من تبويب Constraints وإضافة العمودين داخله معاً',
+              'جعل أحد العمودين Primary Key والآخر Not NULL فقط',
+              'وضع العمودين في جدول department'
+            ],
+            correct: 1,
+            hint: 'المفتاح المركب هو قيد واحد مشترك يضم عدة أعمدة، وليس مفتاحين منفصلين.',
+            explanation: 'في pgAdmin يُنشأ المفتاح المركب كقيد واحد من تبويب Constraints يضم العمودين معاً.'
+          },
+          {
+            lecture: 'المحاضرة 4',
+            q: 'في PostgreSQL، ما هو النوع المقابل لنوع decimal(p, s) في SQL Server، وهل نحتاج البادئة N قبل النصوص العربية في PostgreSQL؟',
+            options: [
+              'integer ونحتاج البادئة N',
+              'numeric ولا نحتاج البادئة N لأن PostgreSQL يدعم Unicode مباشرة',
+              'money ونحتاج البادئة N إلزامياً',
+              'boolean ولا يدعم العربية'
+            ],
+            correct: 1,
+            hint: 'تذكّر الفارق العملي في ترميز UTF-8 ونوع الأرقام العشرية الدقيقة في PostgreSQL.',
+            explanation: 'يقابل decimal(p,s) النوع numeric ولا نحتاج البادئة N لدعم Unicode في PostgreSQL.'
+          },
+          {
+            lecture: 'المحاضرة 5',
+            q: 'لإظهار أول نصف من سجلات جدول EMPLOYEE، أي استعلام صحيح وفق المحاضرة؟',
+            options: [
+              'select top 50 * from EMPLOYEE',
+              'select top 50 percent * from EMPLOYEE',
+              'select half * from EMPLOYEE',
+              'select distinct 50 percent * from EMPLOYEE'
+            ],
+            correct: 1,
+            hint: 'TOP 50 وحدها تعيد 50 صفاً، فما الكلمة التي تحوّلها إلى نسبة مئوية؟',
+            explanation: 'لاسترجاع نسبة مئوية من الصفوف نستخدم TOP 50 PERCENT.'
+          },
+          {
+            lecture: 'المحاضرة 5',
+            q: "أي اسم من الأسماء التالية يحقق الشرط: where fname like '_a[b-d]%'؟",
+            options: ['Ali', 'Sami', 'Rabea', 'Abed'],
+            correct: 2,
+            hint: 'المحرف الأول أي حرف واحد (_)، الثاني a، والثالث أحد الحروف b أو c أو d.',
+            explanation: 'الحرف الأول أي محرف (R)، الثاني a، والثالث بين b وd (b) في Rabea.'
+          },
+          {
+            lecture: 'المحاضرة 6',
+            q: 'ما الفرق بين الدالتين DATEPART(month, getdate()) وDATENAME(month, getdate())؟',
+            options: [
+              'كلاهما تعيدان رقم الشهر كقيمة عددية',
+              'DATEPART تعيد رقم الشهر بينما DATENAME تعيد اسم الشهر كنص',
+              'DATEPART تعيد اسم الشهر بينما DATENAME تعيد الفرق بالأشهر',
+              'DATENAME لا تقبل التاريخ الحالي getdate()'
+            ],
+            correct: 1,
+            hint: 'لاحظ الفرق الدلالي بين PART (قيمة عددية) وNAME (تسمية نصية).',
+            explanation: 'DATEPART تعيد رقماً يمثل الجزء المطلوب، بينما DATENAME تعيد اسمه كنص.'
+          },
+          {
+            lecture: 'المحاضرة 6',
+            q: 'ما ناتج تنفيذ التعبيرين الرياضيين التاليين: select POWER(2, 3), SQRT(16)؟',
+            options: ['6 و 8', '8 و 4', '9 و 4', '8 و 256'],
+            correct: 1,
+            hint: 'احسب القوة التكعيبية للعدد 2 ثم الجذر التربيعي للعدد 16.',
+            explanation: 'POWER(2, 3) تعني 2 أس 3 (8)، وSQRT(16) تعني الجذر التربيعي لـ 16 (4).'
+          },
+          {
+            lecture: 'المحاضرة 7',
+            q: 'لإظهار اسم الموظف واسم المشروع الذي يعمل فيه من قاعدة الشركة، أي ربط ضروري؟',
+            options: [
+              'ربط EMPLOYEE مع PROJECT مباشرةً عبر ssn = pnumber',
+              'ربط EMPLOYEE مع WORKS_ON (ssn = essn) ثم ربط النتيجة مع PROJECT (pnumber = pno)',
+              'عمل UNION بين EMPLOYEE وPROJECT',
+              'ربط DEPARTMENT مع DEPENDENT'
+            ],
+            correct: 1,
+            hint: 'لا يوجد رابط مباشر بين الموظف والمشروع؛ هناك جدول وسيط لعلاقة M:N.',
+            explanation: 'جدول WORKS_ON هو الجسر الذي يربط بين EMPLOYEE وPROJECT.'
+          },
+          {
+            lecture: 'المحاضرة 7',
+            q: 'في تعليمة UNION بين استعلامين، إذا اختلف اسم العمود الأول في الاستعلام الأول عن اسمه في الاستعلام الثاني، فمن أين يُؤخذ اسم العمود في الجدول الناتج؟',
+            options: [
+              'من الاستعلام الثاني',
+              'من الاستعلام الأول',
+              'يدمج الاسمين معاً بفاصلة',
+              'يرفض المحرك تنفيذ UNION'
+            ],
+            correct: 1,
+            hint: 'الاستعلام الذي يظهر أولاً هو من يضبط ترويسة الأعمدة الناتجة.',
+            explanation: 'في UNION تُؤخذ أسماء وأنواع أعمدة الجدول الناتج من الاستعلام الأول.'
+          },
+          {
+            lecture: 'المحاضرة 8',
+            q: 'ما ناتج الدالة EXISTS (subquery) في عبارة WHERE إذا لم يُعد الاستعلام الجزئي أي سجل؟',
+            options: ['تعيد NULL', 'تعيد 0', 'تعيد FALSE', 'تعيد خطأً نحوياً'],
+            correct: 2,
+            hint: 'EXISTS دالة منطقية (Boolean) تفحص وجود صف واحد على الأقل من عدمه.',
+            explanation: 'دالة EXISTS تعيد TRUE إذا عاد الاستعلام بصف أو أكثر، وإلا تعيد FALSE.'
+          },
+          {
+            lecture: 'المحاضرة 8',
+            q: 'أي استعلام مما يلي يكافئ: where salary > all (select salary from EMPLOYEE where dno = 1)؟',
+            options: [
+              'where salary > (select MIN(salary) from EMPLOYEE where dno = 1)',
+              'where salary > (select MAX(salary) from EMPLOYEE where dno = 1)',
+              'where salary = (select MAX(salary) from EMPLOYEE where dno = 1)',
+              'where salary < (select MAX(salary) from EMPLOYEE where dno = 1)'
+            ],
+            correct: 1,
+            hint: 'ليكون الرقم أكبر من "جميع" قيم المجموعة، يجب أن يتجاوز أكبرها على الإطلاق.',
+            explanation: '> ALL تعني أكبر من كل القيم في القائمة، أي أكبر من القيمة الكبرى MAX.'
+          },
+          {
+            lecture: 'المحاضرة 9',
+            q: 'لإجراء تعديل على راتب المدير الأعلى فقط (supperssn is null) ليصبح ضعفي معدل رواتب الموظفين، أي تعليمة صحيحة؟',
+            options: [
+              'update Employees set salary = 2 * AVG(salary) where supperssn is null',
+              'update Employees set salary = (select 2 * AVG(salary) from Employees) where supperssn is null',
+              'update Employees set salary = (select 2 * AVG(salary) from Employees)',
+              'alter table Employees set salary = 2 * AVG(salary)'
+            ],
+            correct: 1,
+            hint: 'دوال التجميع لا توضع مباشرة في SET، وتذكّر عدم نسيان شرط WHERE لتجنب تعديل الجميع.',
+            explanation: 'نحسب القيمة عبر استعلام جزئي في SET ونقيد الصف بـ where supperssn is null.'
+          },
+          {
+            lecture: 'المحاضرة 10',
+            q: 'لإضافة حقلين جديدين (address وsex) إلى جدول Employees الموجود مسبقاً، ما هي الصيغة الصحيحة؟',
+            options: [
+              'alter table Employees add column address nvarchar(30), column sex bit',
+              'alter table Employees add address nvarchar(30), sex bit',
+              'insert into Employees add address nvarchar(30), sex bit',
+              'update table Employees add address nvarchar(30), sex bit'
+            ],
+            correct: 1,
+            hint: 'في SQL Server لا تُكتب كلمة COLUMN عند الإضافة باستخدام ALTER TABLE ... ADD.',
+            explanation: 'لإضافة أعمدة في ALTER TABLE نكتب ADD مباشرة مع الفاصلة دون كلمة COLUMN.'
+          },
+          {
+            lecture: 'المحاضرة 10',
+            q: 'ما الفرق الأساسي بين تعليمة DELETE وتعليمة DROP TABLE؟',
+            options: [
+              'DELETE تحذف الجدول وبنيته، بينما DROP TABLE تحذف السجلات فقط',
+              'DELETE تحذف السجلات وتبقي الجدول، بينما DROP TABLE تحذف الجدول وبنيته كاملةً',
+              'كلاهما من لغة DDL ويقومان بالعمل نفسه',
+              'DROP TABLE تقبل عبارة WHERE لتحديد الصفوف'
+            ],
+            correct: 1,
+            hint: 'ميّز بين تعليمة DML للتعامل مع الصفوف وتعليمة DDL للتعامل مع الكائنات.',
+            explanation: 'DELETE تحذف البيانات وتبقي الجدول، بينما DROP TABLE تحذف الجدول كاملاً.'
+          },
+          {
+            lecture: 'المحاضرة 11',
+            q: 'لتعطيل قيد التحقق ch1 مؤقتاً على جدول Employees ثم إعادة تفعيله لاحقاً، أي تعليمتين صحيحتان؟',
+            options: [
+              'drop constraint ch1 ثم create constraint ch1',
+              'alter table Employees nocheck constraint ch1 ثم alter table Employees check constraint ch1',
+              'alter table Employees disable ch1 ثم alter table Employees enable ch1',
+              "exec sp_unbindrule 'Employees.ch1' ثم exec sp_bindrule 'Employees.ch1'"
+            ],
+            correct: 1,
+            hint: 'في SQL Server نستخدم الكلمتين المفتاحيتين nocheck وcheck مع constraint.',
+            explanation: 'يُعطّل القيد مؤقتاً بـ nocheck constraint ويُعاد تفعيله بـ check constraint.'
+          },
+          {
+            lecture: 'المحاضرة 11',
+            q: 'أي عبارة تميّز الكائن المستقل RULE عن قيد CHECK؟',
+            options: [
+              'RULE أسرع دائماً من CHECK ولا يمكن ربطه بأكثر من حقل',
+              'RULE كائن مستقل في القاعدة غير مخصص بجدول معين ويمكن ربطه بأكثر من حقل عبر sp_bindrule',
+              'RULE لا يمكن حذفه بعد إنشائه',
+              'RULE يُستخدم للقيم الافتراضية فقط'
+            ],
+            correct: 1,
+            hint: 'فكّر في قابلية إعادة الاستخدام عبر عدة جداول وحقول مختلفة.',
+            explanation: 'RULE كائن مستقل غير مقيد بجدول ويمكن ربطه بعدة حقول عبر sp_bindrule.'
+          }
+        ]
+      },
+      {
+        id: 5,
+        numeral: '05',
+        spanClass: 'span-6',
+        title: 'النموذج الخامس — الترتيب المتعدد، الترقيم التلقائي، والتكامل المرجعي',
+        meta: '18 سؤالاً · 20 دقيقة · المحاضرات 1–11',
+        focusTags: ['ORDER BY متعدد', 'FULL OUTER JOIN', 'IDENTITY(100, 5)', 'NO ACTION'],
+        questions: [
+          {
+            lecture: 'المحاضرة 1',
+            q: 'بعد فتح Query Tool في pgAdmin 4 (أو New Query في SSMS)، ما هو الاستعلام البسيط المذكور في المحاضرة لاختبار نجاح الاتصال وعمل المحرك؟',
+            options: ['TEST CONNECTION;', 'SELECT 1;', 'RUN SERVER;', 'SHOW DATABASES;'],
+            correct: 1,
+            hint: 'أبسط جملة استعلام لا تعتمد على وجود أي جدول وتعيد قيمة ثابتة واحدة.',
+            explanation: 'يُنفّذ الاستعلام SELECT 1; وإذا عاد بالنتيجة 1 فالمحرك والاتصال يعملان.'
+          },
+          {
+            lecture: 'المحاضرة 2',
+            q: 'في مخطط ERD، أي رمز يُستخدم لتمثيل الصفة متعددة القيم (Multivalued Attribute) مثل صفة Location للكيان Department؟',
+            options: [
+              'شكل بيضوي متقطع',
+              'شكل بيضوي مزدوج',
+              'مستطيل مزدوج',
+              'شكل بيضوي تحته خط متصل'
+            ],
+            correct: 1,
+            hint: 'البيضوي المتقطع للصفة المشتقة؛ فماذا نستخدم للصفة التي تحمل أكثر من قيمة في آن واحد؟',
+            explanation: 'الصفة متعددة القيم في مخطط ERD تُرسم بشكل بيضوي مزدوج.'
+          },
+          {
+            lecture: 'المحاضرة 3',
+            q: 'عند تحويل كيان نظامي (قوي) E يملك صفة مركبة (Composite Attribute) مثل Name المكوّنة من (FName, Minit, LName) إلى النموذج العلائقي، كيف نتعامل معها؟',
+            options: [
+              'نُدرج الصفة المركبة Name فقط ونتجاهل مكوناتها',
+              'نُدرج المكونات البسيطة فقط (FName, Minit, LName) في الجدول الناتج',
+              'ننشئ لها جدولاً مستقلاً كما نفعل مع الصفة متعددة القيم',
+              'نجعلها مفتاحاً أجنبياً يشير إلى نفسه'
+            ],
+            correct: 1,
+            hint: 'النموذج العلائقي يقبل الصفات الذرية (البسيطة) فقط داخل الجدول.',
+            explanation: 'عند تحويل الصفة المركبة نُدرج مكوناتها البسيطة فقط في العلاقة الناتجة.'
+          },
+          {
+            lecture: 'المحاضرة 4',
+            q: 'عند بناء جدول works_on في pgAdmin 4 لقاعدة الشركة، لماذا يجب عدم تفعيل خيار Not NULL على العمود hours؟',
+            options: [
+              'لأن PostgreSQL لا يسمح بـ Not NULL على نوع numeric',
+              'لأن أحد السجلات المرجعية في بيانات الشركة (888665555 في المشروع 20) يحمل القيمة NULL في hours',
+              'لأن عمود hours هو المفتاح الأساسي المركب للجدول',
+              'لأن القيم الرقمية تُحفظ تلقائياً كفراغ'
+            ],
+            correct: 1,
+            hint: 'تذكّر بيانات الإدخال المرجعية للمدير الأعلى James Borg في جدول works_on.',
+            explanation: 'السجل الأخير للموظف 888665555 في works_on قيمته NULL في hours.'
+          },
+          {
+            lecture: 'المحاضرة 5',
+            q: 'ما وظيفة العبارة ORDER BY dno ASC, salary DESC في نهاية استعلام SELECT؟',
+            options: [
+              'ترتب النتائج حسب الراتب تصاعدياً ثم حسب القسم تنازلياً',
+              'ترتب النتائج حسب رقم القسم تصاعدياً، وعند تساوي رقم القسم ترتب الرواتب تنازلياً',
+              'يعطي المحرك خطأً نحوياً لأنه لا يجوز الجمع بين ASC وDESC',
+              'تحذف الصفوف المكررة في رقم القسم والراتب'
+            ],
+            correct: 1,
+            hint: 'العمود الأول يحدد الفرز الأساسي، والثاني يُستخدم لفك التعادل عند التساوي.',
+            explanation: 'عند تعدد أعمدة ORDER BY يرتب بالأول تصاعدياً وعند التساوي بالثاني تنازلياً.'
+          },
+          {
+            lecture: 'المحاضرة 5',
+            q: 'أي استعلام صحيح لإعطاء العمود الناتج اسماً مستعاراً يحتوي على فراغ وهو full name؟',
+            options: [
+              "select fname + ' ' + lname as full name from EMPLOYEE",
+              "select fname + ' ' + lname as [full name] from EMPLOYEE",
+              "select fname + ' ' + lname (full name) from EMPLOYEE",
+              "select [full name] = fname + ' ' + lname as from EMPLOYEE"
+            ],
+            correct: 1,
+            hint: 'وجود مسافة فارغة داخل اسم مستعار يتطلب حصره بمحددات خاصة.',
+            explanation: 'الأسماء المستعارة التي تحوي فراغاً يجب إحاطتها بأقواس مربعة [ ] (أو تنصيص).'
+          },
+          {
+            lecture: 'المحاضرة 6',
+            q: 'إذا كان لدينا 8 موظفين في جدول EMPLOYEE موزعين على الأقسام 1 و4 و5 فقط، فما ناتج تنفيذ الاستعلام: select COUNT(DISTINCT dno) from EMPLOYEE؟',
+            options: ['8', '3', '1', '10'],
+            correct: 1,
+            hint: 'كلمة DISTINCT تزيل تكرار أرقام الأقسام قبل أن تقوم COUNT بالعدّ.',
+            explanation: 'COUNT(DISTINCT dno) تعدّ أرقام الأقسام غير المكررة فقط (1, 4, 5) فتعيد 3.'
+          },
+          {
+            lecture: 'المحاضرة 6',
+            q: 'ما ناتج تنفيذ الاستعلام الرياضي التالي: select ABS(-15), SQUARE(5)؟',
+            options: ['-15 و 25', '15 و 25', '15 و 10', '225 و 5'],
+            correct: 1,
+            hint: 'ABS تعيد القيمة المطلقة (الموجبة)، وSQUARE تربع العدد (5 × 5).',
+            explanation: 'ABS(-15) تعيد القيمة المطلقة 15، وSQUARE(5) تعيد مربع العدد 25.'
+          },
+          {
+            lecture: 'المحاضرة 7',
+            q: 'ما الفرق الجوهري عند استخدام UNION ALL بدلاً من UNION بين استعلامين متوافقين؟',
+            options: [
+              'UNION ALL تحذف الصفوف المكررة تلقائياً',
+              'UNION ALL تُظهر جميع الصفوف الناتجة حتى لو كانت مكررة',
+              'UNION ALL تدمج الجداول أفقياً مثل CROSS JOIN',
+              'UNION ALL تأخذ أسماء الأعمدة من الاستعلام الثاني'
+            ],
+            correct: 1,
+            hint: 'كلمة ALL تلغي خطوة إزالة التكرار الإضافية التي يقوم بها UNION.',
+            explanation: 'UNION ALL تُلغي الحذف الافتراضي للتكرار وتُبقي كل الصفوف الناتجة.'
+          },
+          {
+            lecture: 'المحاضرة 7',
+            q: 'ماذا يُرجع الربط select * from EMPLOYEE e full outer join DEPENDENT d on e.ssn = d.essn؟',
+            options: [
+              'الموظفين الذين لهم تابعون فقط',
+              'جميع الموظفين فقط مع تجاهل التابعين دون موظف',
+              'جميع صفوف الجدولين معاً، مع وضع NULL في أعمدة الطرف الغائب عند عدم التطابق',
+              'الضرب الديكارتي لعدد صفوف الموظفين في عدد صفوف التابعين'
+            ],
+            correct: 2,
+            hint: 'الربط الخارجي الكامل يجمع أثر LEFT JOIN وRIGHT JOIN في نتيجة واحدة.',
+            explanation: 'FULL OUTER JOIN يُرجع جميع صفوف الطرفين مع NULL مكان الطرف الغائب.'
+          },
+          {
+            lecture: 'المحاضرة 8',
+            q: 'في الاستعلامات المتداخلة، المعامل = ANY يكافئ تماماً المعامل:',
+            options: ['NOT IN', 'IN', 'ALL', 'EXISTS'],
+            correct: 1,
+            hint: 'أن تساوي قيمةً واحدة على الأقل ضمن مجموعة يعني ببساطة أنك تنتمي لتلك المجموعة.',
+            explanation: 'المعامل = ANY يعني مساوياً لقيمة واحدة على الأقل في القائمة وهو يكافئ IN.'
+          },
+          {
+            lecture: 'المحاضرة 8',
+            q: 'لإظهار أسماء الموظفين الذين لهم تابعون يحملون نفس الاسم الأول للموظف، أي استعلام مترابط صحيح؟',
+            options: [
+              'select E.fname from EMPLOYEE E where E.ssn in (select essn from DEPENDENT where essn = E.ssn and E.fname = dependent_name)',
+              'select E.fname from EMPLOYEE E where E.ssn = (select essn from DEPENDENT)',
+              'select E.fname from EMPLOYEE E where exists (select * from DEPENDENT where E.fname <> dependent_name)',
+              'select E.fname from EMPLOYEE E where E.fname > all (select dependent_name from DEPENDENT)'
+            ],
+            correct: 0,
+            hint: 'نحتاج شرطين معاً في الداخلي: أن يكون التابع لنفس الموظف، وأن يتطابق الاسم الأول.',
+            explanation: 'يفحص الاستعلام المترابط تساوي essn = E.ssn وتطابق E.fname = dependent_name.'
+          },
+          {
+            lecture: 'المحاضرة 9',
+            q: "جدول department يتألف من 4 أعمدة (dnumber, dname, mgssn, mgrstartdate). ما نتيجة تنفيذ التعليمة: insert into department values (4, 'Sales')؟",
+            options: [
+              'تُضاف القيمتان لأول عمودين ويُملأ الباقي بـ NULL تلقائياً',
+              'يفشل التنفيذ بخطأ لأن عدم ذكر قائمة الأعمدة يوجب تمرير قيمة لكل عمود في الجدول',
+              'تُضاف القيمتان لآخر عمودين في الجدول',
+              'ينجح التنفيذ إذا كان mgssn يسمح بـ NULL'
+            ],
+            correct: 1,
+            hint: 'عندما تغيب قائمة أسماء الأعمدة بعد اسم الجدول، كم قيمة يتوقع المحرك داخل VALUES؟',
+            explanation: 'حذف قائمة الأعمدة في INSERT يفرض تمرير قيمة لكل عمود بالجدول بنفس الترتيب.'
+          },
+          {
+            lecture: 'المحاضرة 9',
+            q: 'ما وظيفة التعليمة التالية: delete from Employees where salary = (select MIN(salary) from Employees)؟',
+            options: [
+              'تعدّل راتب الموظف الأدنى ليصبح صفراً',
+              'تحذف الموظف (أو الموظفين) أصحاب أقل راتب في جدول Employees',
+              'تحذف جميع الموظفين باستثناء صاحب أقل راتب',
+              'تفشل بخطأ لأنه لا يجوز وضع Subquery في تعليمة DELETE'
+            ],
+            correct: 1,
+            hint: 'اقرأ الاستعلام الداخلي أولاً (أدنى راتب)، ثم طبّق DELETE على من يساوي راتبه تلك القيمة.',
+            explanation: 'يجلب الداخلي أقل راتب MIN(salary) ثم يحذف الخارجي من يساوي راتبه هذه القيمة.'
+          },
+          {
+            lecture: 'المحاضرة 10',
+            q: 'وفق شروط تسمية المعرّفات (أسماء قواعد البيانات والجداول والأعمدة)، ما هو الطول الأقصى المسموح به لاسم الكائن العادي والكائن المؤقت على الترتيب؟',
+            options: [
+              '64 للعادي و32 للمؤقت',
+              '128 للعادي و116 للمؤقت',
+              '255 للعادي و128 للمؤقت',
+              '100 للعادي و50 للمؤقت'
+            ],
+            correct: 1,
+            hint: 'في SQL Server يُخصم 12 محرفاً تقريباً للكائن المؤقت لللاحقة الداخلية التي يضيفها النظام.',
+            explanation: 'الحد الأقصى لطول المعرّف هو 128 محرفاً للعادي و116 محرفاً للكائن المؤقت.'
+          },
+          {
+            lecture: 'المحاضرة 10',
+            q: 'لإنشاء عمود emp_id يترقّم تلقائياً بدءاً من الرقم 100 ويزيد بمقدار 5 مع كل سطر جديد، كيف نعرّفه؟',
+            options: [
+              'emp_id int auto_increment(100, 5)',
+              'emp_id int identity(100, 5)',
+              'emp_id int default(100, 5)',
+              'emp_id int identity(5, 100)'
+            ],
+            correct: 1,
+            hint: 'تذكّر ترتيب الوسيطين في IDENTITY: القيمة الابتدائية (seed) أولاً، ثم مقدار الزيادة (increment).',
+            explanation: 'الصيغة هي IDENTITY(seed, increment) حيث 100 البداية و5 مقدار الزيادة.'
+          },
+          {
+            lecture: 'المحاضرة 11',
+            q: 'وفق تصنيف القيود (Constraints)، إلى أي فئة ينتمي قيد المفتاح الأساسي الذي يمنع تكرار السطر أو ترك مفتاحه فارغاً؟',
+            options: [
+              'قيود المجال (Domain Constraints)',
+              'قيود الكيان (Entity Constraints)',
+              'قيود التكامل المرجعي (Referential Integrity Constraints)',
+              'القيم الافتراضية (Defaults)'
+            ],
+            correct: 1,
+            hint: 'قيود المجال للعمود الواحد، المرجعي بين جدولين، فما الفئة الخاصة بتمييز صفوف الكيان؟',
+            explanation: 'قيود الكيان (Entity Constraints) تُطبّق على الأسطر لضمان فرادة المفتاح الأساسي وعدم فراغه.'
+          },
+          {
+            lecture: 'المحاضرة 11',
+            q: 'عند تعريف مفتاح أجنبي مع الخيار ON DELETE NO ACTION، ماذا يحدث إذا حاولنا حذف سجل من الجدول الأب له سجلات مرتبطة في الجدول الابن؟',
+            options: [
+              'تُحذف السجلات المرتبطة في الجدول الابن تلقائياً',
+              'تُوضع القيمة NULL في الجدول الابن',
+              'يُرفض الحذف ولا يحدث أي تغيير',
+              'يُعطل قيد المفتاح الأجنبي تلقائياً'
+            ],
+            correct: 2,
+            hint: 'عبارة NO ACTION تعني حرفياً "لا تنفّذ العملية" حفاظاً على التكامل المرجعي.',
+            explanation: 'الخيار NO ACTION يرفض عملية الحذف أو التعديل في الجدول الأب إذا وُجدت سجلات مرتبطة.'
+          }
+        ]
+      },
+      {
+        id: 6,
+        numeral: '06',
+        spanClass: 'span-6',
+        title: 'النموذج السادس — الترتيب المنطقي، اللواحق، والفرز العربي',
+        meta: '18 سؤالاً · 20 دقيقة · المحاضرات 1–11',
+        focusTags: ['الترتيب المنطقي', 'ملفات .ndf', 'COLLATE Arabic', 'sp_unbindrule'],
+        questions: [
+          {
+            lecture: 'المحاضرة 1',
+            q: 'في شاشة تثبيت SQL Server 2022 Express، أي خيار نختاره إذا أردنا تخصيص الميزات والإعدادات بدلاً من الإعدادات الافتراضية؟',
+            options: ['Basic', 'Custom', 'Download Media', 'Stack Builder'],
+            correct: 1,
+            hint: 'الخيار Basic للإعدادات الافتراضية، فما الخيار المقابل للتخصيص؟',
+            explanation: 'خيار Custom في مثبت SQL Server يسمح بتخصيص الميزات والإعدادات.'
+          },
+          {
+            lecture: 'المحاضرة 2',
+            q: 'كيف يُميَّز المفتاح الجزئي (Partial Key) للكيان الضعيف في رسم مخطط ERD (مثل Name في Dependent)؟',
+            options: [
+              'خط متصل أسفل اسم الصفة داخل شكل بيضوي مفرد',
+              'خط متقطع (منقط) أسفل اسم الصفة داخل شكل بيضوي',
+              'شكل بيضوي مزدوج بدون خط',
+              'معيّن مزدوج'
+            ],
+            correct: 1,
+            hint: 'المفتاح الأساسي الكامل تحته خط متصل؛ فكيف نميّز المفتاح الجزئي؟',
+            explanation: 'المفتاح الجزئي للكيان الضعيف يُسطّر تحته بخط متقطع (منقط) في مخطط ERD.'
+          },
+          {
+            lecture: 'المحاضرة 3',
+            q: 'في المخطط العلائقي لقاعدة الشركة، لماذا لا يكفي عمود DEPENDENT_NAME وحده كمفتاح أساسي في جدول DEPENDENT؟',
+            options: [
+              'لأنه صفة مشتقة',
+              'لأن الاسم نفسه (مثل Alice) قد يتكرر لدى موظفين مختلفين، لذا يشكّل مع ESSN مفتاحاً مركباً',
+              'لأن DEPENDENT_NAME من نوع date',
+              'لأن الكيان الضعيف لا يملك مفتاحاً أساسياً أبداً'
+            ],
+            correct: 1,
+            hint: 'هل يضمن اسم الابن أو الزوجة عدم تكراره عند موظف آخر في الشركة؟',
+            explanation: 'يتكرر اسم التابع مثل Alice لموظفين مختلفين، لذا يتكون المفتاح من (ESSN, DEPENDENT_NAME).'
+          },
+          {
+            lecture: 'المحاضرة 4',
+            q: 'إذا أنشأت القيد الذاتي superssn -> employee.ssn قبل إدخال البيانات في pgAdmin 4، فأي موظف يجب إدخاله أولاً في جدول employee؟',
+            options: [
+              'John Smith',
+              'James Borg لأن قيمة superssn لديه NULL ولا يشير إلى مشرف قبله',
+              'Ahmad Jabbar',
+              'يمكن إدخال الموظفين بأي ترتيب عشوائي'
+            ],
+            correct: 1,
+            hint: 'نحتاج للبدء بقمة الهرم الإداري الذي لا يوجد فوقه مشرف.',
+            explanation: 'يجب إدخال James Borg أولاً لأن superssn لديه NULL ولا يعتمد على مشرف قبله.'
+          },
+          {
+            lecture: 'المحاضرة 5',
+            q: 'أي معاملين يُستخدمان في SQL للتعبير عن شرط "لا يساوي" (مثلاً: الراتب لا يساوي 30000)؟',
+            options: ['== و !==', '<> و !=', 'NOT IN و IS NULL', '>< و ^='],
+            correct: 1,
+            hint: 'أحدهما معيار SQL القياسي بزاويتين متعاكستين، والآخر شائع في لغات البرمجة مثل C#.',
+            explanation: 'يُعبّر عن "لا يساوي" في SQL باستخدام المعامل <> أو !=.'
+          },
+          {
+            lecture: 'المحاضرة 5',
+            q: 'ما هو الترتيب المنطقي الصحيح الذي ينفّذ به محرك قواعد البيانات جملة الاستعلام التالية: select fname from EMPLOYEE where dno = 5 order by fname؟',
+            options: [
+              'SELECT ← FROM ← WHERE ← ORDER BY',
+              'FROM ← WHERE ← SELECT ← ORDER BY',
+              'WHERE ← FROM ← ORDER BY ← SELECT',
+              'ORDER BY ← SELECT ← WHERE ← FROM'
+            ],
+            correct: 1,
+            hint: 'يحدد المحرك المصدر أولاً، ثم يرشّح الصفوف، ثم ينتقي الأعمدة، ثم يرتّب النتيجة النهائية.',
+            explanation: 'ترتيب التنفيذ المنطقي يبدأ بـ FROM ثم WHERE ثم SELECT وأخيراً ORDER BY.'
+          },
+          {
+            lecture: 'المحاضرة 6',
+            q: "ما ناتج تنفيذ الاستعلام: select DAY('20000110'), MONTH('20001001')؟",
+            options: ['1 و 1', '10 و 10', '2000 و 10', '10 و 1'],
+            correct: 1,
+            hint: 'الصيغة القياسية هنا هي YYYYMMDD: استخرج اليوم من الأول، والشهر من الثاني.',
+            explanation: "في '20000110' اليوم هو 10، وفي '20001001' الشهر هو 10."
+          },
+          {
+            lecture: 'المحاضرة 6',
+            q: 'لماذا يرفض المحرك تنفيذ الاستعلام: select fname, MAX(salary) from EMPLOYEE؟',
+            options: [
+              'لأن الدالة MAX لا تعمل مع العمود salary',
+              'لوجود عمود عادي (fname) بجانب دالة تجميع (MAX) دون تجميعه في GROUP BY',
+              'لأننا لم نستخدم ORDER BY',
+              'لأن MAX تتطلب كتابة HAVING دائماً'
+            ],
+            correct: 1,
+            hint: 'MAX تعيد قيمة واحدة لكل الجدول بينما fname يحوي قيماً بعدد الصفوف.',
+            explanation: 'لا يجوز خلط عمود عادي مع دالة تجميع في SELECT دون وضع العمود في GROUP BY.'
+          },
+          {
+            lecture: 'المحاضرة 7',
+            q: 'لإظهار اسم كل مشروع وعدد الموظفين العاملين فيه من جدولي PROJECT وWORKS_ON، أي استعلام صحيح؟',
+            options: [
+              'select p.pname, COUNT(w.essn) from PROJECT p join WORKS_ON w on p.pnumber = w.pno group by p.pname',
+              'select p.pname, COUNT(w.essn) from PROJECT p join WORKS_ON w on p.pnumber = w.pno',
+              'select p.pname, SUM(w.essn) from PROJECT p, WORKS_ON w where p.pnumber = w.pno group by p.pname',
+              'select p.pname, COUNT(w.essn) from PROJECT p union WORKS_ON w'
+            ],
+            correct: 0,
+            hint: 'نحتاج ربط الجدولين عبر رقم المشروع، مع COUNT للعدّ وGROUP BY لتجميع كل مشروع.',
+            explanation: 'نربط PROJECT مع WORKS_ON ثم نجمّع حسب p.pname لنعدّ أرقام الموظفين COUNT(w.essn).'
+          },
+          {
+            lecture: 'المحاضرة 7',
+            q: 'في الاستعلام: select dname, pname from project j right outer join DEPARTMENT d on j.dnum = d.dnumber، ما الذي يضمنه right outer join هنا؟',
+            options: [
+              'ظهور جميع المشاريع حتى لو لم تكن تابعة لقسم',
+              'ظهور جميع الأقسام (DEPARTMENT) حتى لو لم يكن لها مشاريع',
+              'حذف أي قسم لا يملك مشاريع',
+              'تنفيذ ضرب ديكارتي بين الجدولين'
+            ],
+            correct: 1,
+            hint: 'انظر إلى اسم الجدول المكتوب على يمين كلمة right outer join.',
+            explanation: 'لأن DEPARTMENT مكتوبة على يمين right outer join فستظهر جميع الأقسام ولو بلا مشاريع.'
+          },
+          {
+            lecture: 'المحاضرة 8',
+            q: 'ما هي الكلمة المفتاحية التي تكافئ تماماً المعامل ANY في شروط الاستعلامات المتداخلة؟',
+            options: ['ALL', 'SOME', 'EXISTS', 'UNIQUE'],
+            correct: 1,
+            hint: 'مرادف إنجليزي مباشر يعني "بعض / واحد على الأقل" في معيار SQL.',
+            explanation: 'الكلمة المفتاحية SOME تكافئ تماماً كلمة ANY في المقارنات.'
+          },
+          {
+            lecture: 'المحاضرة 8',
+            q: 'أي استعلام مما يلي يعيد أسماء الأقسام التي يوجد فيها موظف واحد على الأقل باستخدام EXISTS؟',
+            options: [
+              'select dname from DEPARTMENT d where exists (select * from EMPLOYEE e where d.dnumber = e.dno)',
+              'select dname from DEPARTMENT d where not exists (select * from EMPLOYEE e where d.dnumber = e.dno)',
+              'select dname from DEPARTMENT d where d.dnumber > all (select dno from EMPLOYEE)',
+              'select dname from DEPARTMENT d where exists (select * from EMPLOYEE)'
+            ],
+            correct: 0,
+            hint: 'لا بد من وجود شرط ربط بين القسم والموظف داخل الاستعلام الفرعي، وإلا ستعود جميع الأقسام!',
+            explanation: 'EXISTS مع شرط الربط d.dnumber = e.dno تعيد TRUE لكل قسم يحوي موظفاً واحداً على الأقل.'
+          },
+          {
+            lecture: 'المحاضرة 9',
+            q: "في جدول Employees حيث العمود fname يملك القيد default 'ahmad'، ما القيمة التي تُخزَّن في fname عند تنفيذ: insert into Employees(fname, birthday) values(default, '01-01-1990')؟",
+            options: [
+              'NULL',
+              "'default' كنص",
+              "'ahmad'",
+              'يعطي خطأً نحوياً لأن default لا تُكتب داخل values'
+            ],
+            correct: 2,
+            hint: 'الكلمة المفتاحية default (بدون علامتي تنصيص) تستدعي القيمة الافتراضية المعرّفة للعمود.',
+            explanation: "تمرير الكلمة المفتاحية default داخل values يوجّه المحرك لاستخدام القيمة الافتراضية 'ahmad'."
+          },
+          {
+            lecture: 'المحاضرة 9',
+            q: 'ما الخطأ في تعليمة التعديل التالية: update Employees set salary = AVG(salary)؟',
+            options: [
+              'لا يجوز التعديل بدون عبارة WHERE',
+              'لا يجوز استخدام دالة التجميع AVG(salary) مباشرةً في SET دون وضعها داخل استعلام جزئي (select AVG(salary) from Employees)',
+              'كلمة set تُكتب قبل اسم الجدول',
+              'يجب استخدام alter table لتعديل القيم'
+            ],
+            correct: 1,
+            hint: 'جملة SET تقبل تعبيرات صفّية أو استعلاماً فرعياً يعيد قيمة وحيدة، لا دالة تجميع مباشرة.',
+            explanation: 'دوال التجميع لا توضع مباشرةً في SET بل تُمرّر داخل استعلام جزئي (select ...).'
+          },
+          {
+            lecture: 'المحاضرة 10',
+            q: 'عند تقسيم قاعدة البيانات على عدة ملفات بيانات، ما هي اللاحقة المستخدمة لملفات البيانات الثانوية (الإضافية)؟',
+            options: ['.mdf', '.ldf', '.ndf', '.bak'],
+            correct: 2,
+            hint: '.mdf للرئيسي (Master)، و.ldf للسجل (Log)، فماذا عن الثانوي (Next/Secondary)؟',
+            explanation: 'اللاحقة .ndf مخصصة لملفات البيانات الثانوية بينما .mdf للرئيسي و.ldf للسجل.'
+          },
+          {
+            lecture: 'المحاضرة 10',
+            q: 'لضبط الترتيب ودعم اللغة العربية دون حساسية لحالة الأحرف في عمود نصي عند إنشاء الجدول، أي خيار نضيفه؟',
+            options: ['DEFAULT Arabic', 'COLLATE Arabic_CI_AS', 'IDENTITY(1,1)', 'TEXTIMAGE_ON Arabic'],
+            correct: 1,
+            hint: 'الرمز CI يعني Case-Insensitive (غير حساس لحالة الأحرف) ضمن إعدادات الفرز والترتيب.',
+            explanation: 'يُستخدم الخيار COLLATE Arabic_CI_AS لدعم الفرز العربي وعدم حساسية حالة الأحرف.'
+          },
+          {
+            lecture: 'المحاضرة 11',
+            q: 'عند إنشاء جدول works_on، أي صيغة صحيحة لتعريف مفتاح أساسي مركب مكون من العمودين (essn, pno) معاً؟',
+            options: [
+              'essn int primary key, pno int primary key',
+              'constraint pk primary key (essn, pno)',
+              'primary key clustered(essn) and (pno)',
+              'constraint pk unique (essn, pno)'
+            ],
+            correct: 1,
+            hint: 'لا يمكن تعريف قيدين منفصلين لـ PRIMARY KEY؛ يُكتب كقيد واحد على مستوى الجدول.',
+            explanation: 'المفتاح الأساسي المركب يُكتب كقيد على مستوى الجدول constraint pk primary key (essn, pno).'
+          },
+          {
+            lecture: 'المحاضرة 11',
+            q: "ما الترتيب الصحيح لفك ارتباط القاعدة المستقلة SalaryRule عن العمود Employees.Salary ثم حذفها نهائياً من قاعدة البيانات؟",
+            options: [
+              "DROP RULE SalaryRule ثم EXEC sp_unbindrule 'Employees.Salary'",
+              "EXEC sp_unbindrule 'Employees.Salary' ثم DROP RULE SalaryRule",
+              'ALTER TABLE Employees DROP RULE SalaryRule',
+              'EXEC sp_helpconstraint SalaryRule ثم DELETE RULE SalaryRule'
+            ],
+            correct: 1,
+            hint: 'لا يسمح المحرك بحذف قاعدة ما دامت مرتبطة بعمود فعّال.',
+            explanation: 'يجب فك ارتباط القاعدة أولاً بـ sp_unbindrule قبل حذفها نهائياً بـ DROP RULE.'
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       MODULE 3: STORAGE
+       ========================================================================= */
+    const STORAGE = {
+      getProgress() {
+        try {
+          const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      },
+      saveModelResult(modelId, score, total) {
+        const progress = this.getProgress();
+        const pct = Math.round((score / total) * 100);
+        const prev = progress[modelId];
+        if (!prev || score >= prev.bestScore) {
+          progress[modelId] = {
+            completed: true,
+            bestScore: score,
+            bestPct: pct,
+            total,
+            updatedAt: Date.now()
+          };
+        } else {
+          progress[modelId].completed = true;
+        }
+        try {
+          localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(progress));
+        } catch (e) {}
+      },
+      clearProgress() {
+        try {
+          localStorage.removeItem(CONFIG.STORAGE_KEY);
+        } catch (e) {}
+      },
+      getSettings() {
+        try {
+          const raw = localStorage.getItem(CONFIG.SETTINGS_KEY);
+          return raw ? JSON.parse(raw) : { shuffleOptions: true };
+        } catch (e) {
+          return { shuffleOptions: true };
+        }
+      },
+      saveSettings(settings) {
+        try {
+          localStorage.setItem(CONFIG.SETTINGS_KEY, JSON.stringify(settings));
+        } catch (e) {}
+      }
+    };
+
+    /* =========================================================================
+       MODULE 4: FORMATTER (AUTO-ISOLATES LTR SQL & TECHNICAL TOKENS)
+       ========================================================================= */
+    const FORMATTER = {
+      escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      },
+      formatProse(text) {
+        const escaped = this.escapeHtml(text);
+        const pattern = /([A-Za-z_<>!=^'.\[\]\(\)\\\/\*0-9%:-]+(?:\s+[A-Za-z_<>!=^'.\[\]\(\)\\\/\*0-9%,:=+-]+)*)/g;
+        return escaped.replace(pattern, (match) => {
+          const trimmed = match.trim();
+          if (!trimmed || /^[\d\s.,:%+-]+$/.test(trimmed)) return match;
+          if (!/[A-Za-z<>!=^_]/.test(trimmed)) return match;
+          return `<code class="sql-code" dir="ltr">${trimmed}</code>`;
+        });
+      },
+      pad2(num) {
+        return String(num).padStart(2, '0');
+      },
+      durationLabel(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        if (m === 0) return `${s} ثانية`;
+        return `${m} د ${s} ث`;
+      }
+    };
+
+    /* =========================================================================
+       MODULE 5: QUIZ_ENGINE
+       ========================================================================= */
+    const QUIZ_ENGINE = {
+      state: {
+        view: 'home', // 'home' | 'quiz' | 'results'
+        modelId: null,
+        index: 0,
+        questions: [],
+        answers: [],
+        score: 0,
+        hintOpen: false,
+        startTime: 0,
+        elapsed: 0,
+        reviewFilter: 'wrong'
+      },
+
+      shuffle(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      },
+
+      getNextUnfinishedModelId() {
+        const progress = STORAGE.getProgress();
+        const unfinished = EXAM_DATA.find(m => !progress[m.id] || !progress[m.id].completed);
+        return unfinished ? unfinished.id : 1;
+      },
+
+      startSmartModel() {
+        this.startModel(this.getNextUnfinishedModelId());
+      },
+
+      startModel(modelId) {
+        const model = EXAM_DATA.find(m => m.id === modelId);
+        if (!model) return;
+        const { shuffleOptions } = STORAGE.getSettings();
+
+        const prepared = model.questions.map(q => {
+          const opts = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correct }));
+          const finalOpts = shuffleOptions ? this.shuffle(opts) : opts;
+          return {
+            ...q,
+            displayOptions: finalOpts.map(o => o.text),
+            displayCorrect: finalOpts.findIndex(o => o.isCorrect)
+          };
+        });
+
+        this.state = {
+          view: 'quiz',
+          modelId,
+          index: 0,
+          questions: prepared,
+          answers: [],
+          score: 0,
+          hintOpen: false,
+          startTime: Date.now(),
+          elapsed: 0,
+          reviewFilter: 'wrong'
+        };
+
+        UI_RENDERER.renderQuiz();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      selectOption(optIdx) {
+        const st = this.state;
+        if (st.view !== 'quiz' || st.answers[st.index]) return;
+        const q = st.questions[st.index];
+        const isCorrect = optIdx === q.displayCorrect;
+        if (isCorrect) st.score++;
+
+        st.answers[st.index] = {
+          index: st.index,
+          selected: optIdx,
+          correct: q.displayCorrect,
+          isCorrect,
+          options: q.displayOptions,
+          question: q
+        };
+
+        UI_RENDERER.renderQuiz();
+      },
+
+      toggleHint() {
+        this.state.hintOpen = !this.state.hintOpen;
+        UI_RENDERER.renderQuiz();
+      },
+
+      next() {
+        const st = this.state;
+        if (!st.answers[st.index]) return;
+        if (st.index < st.questions.length - 1) {
+          st.index++;
+          st.hintOpen = false;
+          UI_RENDERER.renderQuiz();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          this.finish();
+        }
+      },
+
+      finish() {
+        const st = this.state;
+        st.elapsed = Math.max(1, Math.round((Date.now() - st.startTime) / 1000));
+        st.view = 'results';
+        STORAGE.saveModelResult(st.modelId, st.score, st.questions.length);
+
+        const hasWrong = st.answers.some(a => !a.isCorrect);
+        st.reviewFilter = hasWrong ? 'wrong' : 'all';
+
+        UI_RENDERER.updateNavCta();
+        UI_RENDERER.renderResults();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      setReviewFilter(filter) {
+        this.state.reviewFilter = filter;
+        UI_RENDERER.renderResults();
+      },
+
+      toggleShuffle() {
+        const settings = STORAGE.getSettings();
+        settings.shuffleOptions = !settings.shuffleOptions;
+        STORAGE.saveSettings(settings);
+        UI_RENDERER.showToast(settings.shuffleOptions ? 'تم تفعيل خلط ترتيب الخيارات عشوائياً' : 'تم اعتماد الترتيب الأصلي للخيارات');
+        UI_RENDERER.renderHome();
+      }
+    };
+
+    /* =========================================================================
+       MODULE 6: MODAL_MANAGER
+       ========================================================================= */
+    const MODAL_MANAGER = {
+      openReset() {
+        document.getElementById('resetModal').classList.add('open');
+      },
+      openContact() {
+        document.getElementById('contactForm').reset();
+        document.getElementById('contactSuccess').classList.remove('visible');
+        document.getElementById('contactActions').style.display = 'flex';
+        ['nameErr', 'emailErr', 'msgErr'].forEach(id => document.getElementById(id).classList.remove('visible'));
+        document.getElementById('contactModal').classList.add('open');
+      },
+      closeAll() {
+        document.getElementById('resetModal').classList.remove('open');
+        document.getElementById('contactModal').classList.remove('open');
+      },
+      confirmReset() {
+        STORAGE.clearProgress();
+        this.closeAll();
+        UI_RENDERER.updateNavCta();
+        UI_RENDERER.renderHome();
+        UI_RENDERER.showToast('تم تصفير سجل النتائج بالكامل');
+      },
+      handleContactSubmit(e) {
+        e.preventDefault();
+        const name = document.getElementById('senderName').value.trim();
+        const email = document.getElementById('senderEmail').value.trim();
+        const msg = document.getElementById('senderMsg').value.trim();
+
+        let valid = true;
+        if (name.length < 2) {
+          document.getElementById('nameErr').classList.add('visible');
+          valid = false;
+        } else {
+          document.getElementById('nameErr').classList.remove('visible');
+        }
+
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          document.getElementById('emailErr').classList.add('visible');
+          valid = false;
+        } else {
+          document.getElementById('emailErr').classList.remove('visible');
+        }
+
+        if (msg.length < 10) {
+          document.getElementById('msgErr').classList.add('visible');
+          valid = false;
+        } else {
+          document.getElementById('msgErr').classList.remove('visible');
+        }
+
+        if (!valid) return;
+
+        document.getElementById('contactSuccess').classList.add('visible');
+        document.getElementById('contactActions').style.display = 'none';
+        setTimeout(() => {
+          this.closeAll();
+          UI_RENDERER.showToast('شكراً لك، تم تسجيل ملاحظتك بنجاح');
+        }, 1800);
+      }
+    };
+
+    /* =========================================================================
+       MODULE 7: UI_RENDERER
+       ========================================================================= */
+    const UI_RENDERER = {
+      toastTimer: null,
+
+      showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(this.toastTimer);
+        this.toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+      },
+
+      toggleMobileMenu() {
+        const drawer = document.getElementById('mobileDrawer');
+        const btn = document.getElementById('mobileMenuToggle');
+        const open = drawer.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+      },
+
+      closeMobileMenu() {
+        document.getElementById('mobileDrawer').classList.remove('open');
+        document.getElementById('mobileMenuToggle').setAttribute('aria-expanded', 'false');
+      },
+
+      goHome(e) {
+        if (e) e.preventDefault();
+        QUIZ_ENGINE.state.view = 'home';
+        this.renderHome();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      navigateSection(sectionId, e) {
+        if (e) e.preventDefault();
+        if (QUIZ_ENGINE.state.view !== 'home') {
+          QUIZ_ENGINE.state.view = 'home';
+          this.renderHome();
+        }
+        setTimeout(() => {
+          const target = document.getElementById(sectionId);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 40);
+      },
+
+      updateNavCta() {
+        const progress = STORAGE.getProgress();
+        const hasAny = Object.keys(progress).length > 0;
+        const label = hasAny ? 'واصل التدريب' : 'ابدأ النموذج الأول';
+        const desktopBtn = document.getElementById('navPrimaryCta');
+        const mobileBtn = document.getElementById('mobilePrimaryCta');
+        if (desktopBtn) desktopBtn.textContent = label;
+        if (mobileBtn) mobileBtn.textContent = label;
+      },
+
+      initRevealObserver() {
+        const items = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          items.forEach(el => el.classList.add('in-view'));
+          return;
+        }
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        items.forEach(el => obs.observe(el));
+      },
+
+      renderEditorialDiagramSVG() {
+        return `
+          <svg viewBox="0 0 1050 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="التسلسل المنطقي لتنفيذ استعلام DQL ومخطط الشركة المرجعي">
+            <!-- Subtle architectural grid lines -->
+            <line x1="24" y1="218" x2="1026" y2="218" stroke="#D8D1C4" stroke-width="1" stroke-dasharray="4 4"/>
+
+            <!-- TOP HALF: LOGICAL SQL EXECUTION ORDER (LTR) -->
+            <text x="1020" y="34" text-anchor="end" fill="#7C8078" font-family="IBM Plex Sans Arabic, sans-serif" font-size="13" font-weight="600">01 · التسلسل المنطقي لتنفيذ استعلام DQL</text>
+
+            <!-- 6 Ordered Nodes -->
+            <g font-family="JetBrains Mono, monospace">
+              <!-- FROM -->
+              <rect x="30" y="64" width="136" height="66" rx="4" fill="#F6F3EC" stroke="#4A5D4E" stroke-width="1.3"/>
+              <text x="98" y="92" text-anchor="middle" fill="#1E2320" font-size="15" font-weight="600">FROM</text>
+              <text x="98" y="114" text-anchor="middle" fill="#7C8078" font-size="11">01 · JOIN</text>
+
+              <path d="M166 97 H198 M192 92 L198 97 L192 102" stroke="#4A5D4E" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- WHERE -->
+              <rect x="200" y="64" width="136" height="66" rx="4" fill="#F6F3EC" stroke="#D8D1C4" stroke-width="1.2"/>
+              <text x="268" y="92" text-anchor="middle" fill="#1E2320" font-size="15" font-weight="600">WHERE</text>
+              <text x="268" y="114" text-anchor="middle" fill="#7C8078" font-size="11">02 · Filter</text>
+
+              <path d="M336 97 H368 M362 92 L368 97 L362 102" stroke="#9A713C" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- GROUP BY -->
+              <rect x="370" y="64" width="136" height="66" rx="4" fill="#F6F3EC" stroke="#D8D1C4" stroke-width="1.2"/>
+              <text x="438" y="92" text-anchor="middle" fill="#1E2320" font-size="15" font-weight="600">GROUP BY</text>
+              <text x="438" y="114" text-anchor="middle" fill="#7C8078" font-size="11">03 · Buckets</text>
+
+              <path d="M506 97 H538 M532 92 L538 97 L532 102" stroke="#9A713C" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- HAVING -->
+              <rect x="540" y="64" width="136" height="66" rx="4" fill="#F4ECE0" stroke="#9A713C" stroke-width="1.3"/>
+              <text x="608" y="92" text-anchor="middle" fill="#1E2320" font-size="15" font-weight="600">HAVING</text>
+              <text x="608" y="114" text-anchor="middle" fill="#9A713C" font-size="11">04 · Agg Filter</text>
+
+              <path d="M676 97 H708 M702 92 L708 97 L702 102" stroke="#4A5D4E" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- SELECT -->
+              <rect x="710" y="64" width="136" height="66" rx="4" fill="#E6ECE6" stroke="#4A5D4E" stroke-width="1.3"/>
+              <text x="778" y="92" text-anchor="middle" fill="#1E2320" font-size="15" font-weight="600">SELECT</text>
+              <text x="778" y="114" text-anchor="middle" fill="#4A5D4E" font-size="11">05 · Aliases</text>
+
+              <path d="M846 97 H878 M872 92 L878 97 L872 102" stroke="#4A5D4E" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- ORDER BY -->
+              <rect x="880" y="64" width="140" height="66" rx="4" fill="#F6F3EC" stroke="#1E2320" stroke-width="1.3"/>
+              <text x="950" y="92" text-anchor="middle" fill="#1E2320" font-size="15" font-weight="600">ORDER BY</text>
+              <text x="950" y="114" text-anchor="middle" fill="#7C8078" font-size="11">06 · Sort</text>
+            </g>
+
+            <!-- Annotation note -->
+            <text x="525" y="166" text-anchor="middle" fill="#7C8078" font-family="IBM Plex Sans Arabic, sans-serif" font-size="12.5">
+              ملاحظة امتحانية: الأسماء المستعارة المُعرَّفة في SELECT تُرى في ORDER BY ولا تُرى في WHERE أو HAVING.
+            </text>
+
+            <!-- BOTTOM HALF: COMPANY ERD RELATION MAP -->
+            <text x="1020" y="256" text-anchor="end" fill="#7C8078" font-family="IBM Plex Sans Arabic, sans-serif" font-size="13" font-weight="600">02 · خريطة علاقات قاعدة الشركة المرجعية (COMPANY)</text>
+
+            <g font-family="JetBrains Mono, monospace">
+              <!-- DEPARTMENT -->
+              <rect x="30" y="294" width="160" height="72" rx="4" fill="#F6F3EC" stroke="#1E2320" stroke-width="1.2"/>
+              <text x="110" y="324" text-anchor="middle" fill="#1E2320" font-size="14" font-weight="600">DEPARTMENT</text>
+              <text x="110" y="346" text-anchor="middle" fill="#7C8078" font-size="11">PK: dnumber</text>
+
+              <!-- 1:N to EMPLOYEE -->
+              <line x1="190" y1="330" x2="250" y2="330" stroke="#4A5D4E" stroke-width="1.3"/>
+              <text x="220" y="320" text-anchor="middle" fill="#4A5D4E" font-size="11" font-weight="600">1 : N</text>
+
+              <!-- EMPLOYEE -->
+              <rect x="250" y="294" width="160" height="72" rx="4" fill="#E6ECE6" stroke="#4A5D4E" stroke-width="1.4"/>
+              <text x="330" y="324" text-anchor="middle" fill="#1E2320" font-size="14" font-weight="600">EMPLOYEE</text>
+              <text x="330" y="346" text-anchor="middle" fill="#4A5D4E" font-size="11">PK: ssn · FK: dno</text>
+
+              <!-- M:N Bridge WORKS_ON -->
+              <line x1="410" y1="330" x2="466" y2="330" stroke="#9A713C" stroke-width="1.3"/>
+              <text x="438" y="320" text-anchor="middle" fill="#9A713C" font-size="11" font-weight="600">1 : N</text>
+
+              <rect x="466" y="294" width="160" height="72" rx="4" fill="#F4ECE0" stroke="#9A713C" stroke-width="1.3"/>
+              <text x="546" y="324" text-anchor="middle" fill="#1E2320" font-size="14" font-weight="600">WORKS_ON</text>
+              <text x="546" y="346" text-anchor="middle" fill="#9A713C" font-size="11">PK: (essn, pno)</text>
+
+              <line x1="626" y1="330" x2="682" y2="330" stroke="#9A713C" stroke-width="1.3"/>
+              <text x="654" y="320" text-anchor="middle" fill="#9A713C" font-size="11" font-weight="600">N : 1</text>
+
+              <!-- PROJECT -->
+              <rect x="682" y="294" width="144" height="72" rx="4" fill="#F6F3EC" stroke="#1E2320" stroke-width="1.2"/>
+              <text x="754" y="324" text-anchor="middle" fill="#1E2320" font-size="14" font-weight="600">PROJECT</text>
+              <text x="754" y="346" text-anchor="middle" fill="#7C8078" font-size="11">PK: pnumber</text>
+
+              <!-- DEPENDENT (Weak Entity Double Border) -->
+              <rect x="862" y="290" width="158" height="80" rx="4" fill="#FCFBF7" stroke="#1E2320" stroke-width="1.2"/>
+              <rect x="867" y="295" width="148" height="70" rx="3" fill="#F6F3EC" stroke="#1E2320" stroke-width="1.1"/>
+              <text x="941" y="324" text-anchor="middle" fill="#1E2320" font-size="13.5" font-weight="600">DEPENDENT</text>
+              <text x="941" y="346" text-anchor="middle" fill="#7C8078" font-size="10.5">Weak · (essn, name)</text>
+
+              <!-- Dashed link from EMPLOYEE to DEPENDENT -->
+              <path d="M330 366 V396 H941 V370" stroke="#7C8078" stroke-width="1.1" stroke-dasharray="4 3"/>
+            </g>
+          </svg>
+        `;
+      },
+
+      renderHome() {
+        const root = document.getElementById('appRoot');
+        const progress = STORAGE.getProgress();
+        const { shuffleOptions } = STORAGE.getSettings();
+
+        let completedModels = 0;
+        let solvedQuestions = 0;
+        let sumPct = 0;
+        const totalQuestions = EXAM_DATA.reduce((acc, m) => acc + m.questions.length, 0);
+
+        EXAM_DATA.forEach(m => {
+          const rec = progress[m.id];
+          if (rec && rec.completed) {
+            completedModels++;
+            solvedQuestions += m.questions.length;
+            sumPct += rec.bestPct || 0;
+          }
+        });
+
+        const avgPct = completedModels > 0 ? Math.round(sumPct / completedModels) : 0;
+        const overallPct = Math.round((solvedQuestions / totalQuestions) * 100);
+        const nextModelId = QUIZ_ENGINE.getNextUnfinishedModelId();
+        const primaryHeroLabel = completedModels > 0 ? `واصل من النموذج ${FORMATTER.pad2(nextModelId)}` : 'ابدأ النموذج الأول الآن';
+
+        root.innerHTML = `
+          <!-- ASYMMETRIC HERO SECTION -->
+          <section id="top" class="hero-section">
+            <div class="container hero-grid">
+              <div>
+                <span class="kicker">مختبر قواعد المعطيات · 108 سؤالاً موزعاً على 11 محاضرة</span>
+                <h1 class="hero-headline">تدرّب على فخاخ SQL قبل قاعة العملي</h1>
+                <p class="hero-subtitle">
+                  ستة نماذج تجريبية تغطي تفاصيل PostgreSQL وSQL Server ومخططات ERD بالصياغة الدقيقة لأسئلة المختبر، مع تصحيح فوري وتفسير لكل إجابة.
+                </p>
+                <div class="hero-ctas">
+                  <button type="button" onclick="QUIZ_ENGINE.startSmartModel()" class="btn btn-primary">
+                    <span>${primaryHeroLabel}</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                  </button>
+                  <a href="#models" onclick="UI_RENDERER.navigateSection('models', event)" class="btn btn-secondary">
+                    استعرض النماذج الستة
+                  </a>
+                </div>
+              </div>
+
+              <!-- Live Editorial Dossier Panel -->
+              <aside class="dossier-panel" aria-label="ملخص التقدم الشخصي">
+                <div class="dossier-header">
+                  <span class="dossier-title">سجل التدريب المحلي</span>
+                  <span class="dossier-date">108 Q · 06 MODELS</span>
+                </div>
+
+                <div class="dossier-stats">
+                  <div class="stat-cell">
+                    <span class="stat-label">الأسئلة المُنجزة</span>
+                    <span class="stat-value">${solvedQuestions} <small>/ ${totalQuestions}</small></span>
+                  </div>
+                  <div class="stat-cell">
+                    <span class="stat-label">متوسط الدقة</span>
+                    <span class="stat-value">${avgPct}<small>%</small></span>
+                  </div>
+                </div>
+
+                <div class="dossier-progress-bar" aria-label="نسبة الإنجاز الكلي">
+                  <div class="dossier-progress-fill" style="width: ${overallPct}%"></div>
+                </div>
+
+                <div class="dossier-controls">
+                  <label class="switch-label" onclick="QUIZ_ENGINE.toggleShuffle()">
+                    <span class="switch-track ${shuffleOptions ? 'active' : ''}" role="switch" aria-checked="${shuffleOptions}">
+                      <span class="switch-thumb"></span>
+                    </span>
+                    <span>خلط ترتيب الخيارات عشوائياً</span>
+                  </label>
+
+                  <button type="button" onclick="MODAL_MANAGER.openReset()" class="btn-danger-ghost">
+                    تصفير السجل
+                  </button>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <!-- CINEMATIC EDITORIAL VISUAL FRAME -->
+          <section id="diagram" class="diagram-section reveal">
+            <div class="container">
+              <figure class="editorial-figure">
+                <div class="cinematic-frame">
+                  ${this.renderEditorialDiagramSVG()}
+                </div>
+                <figcaption class="editorial-caption">
+                  <span>الشكل 01 — التسلسل المنطقي لتنفيذ استعلام DQL وعلاقات مخطط الشركة المرجعي في المحاضرات العملية (1–11).</span>
+                  <span class="font-mono" style="font-size: 0.75rem;">COMPANY SCHEMA · REF</span>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <!-- ASYMMETRIC 6-MODEL GRID -->
+          <section id="models" class="models-section reveal">
+            <div class="container">
+              <div class="section-head">
+                <div>
+                  <span class="kicker">الاختبارات التجريبية</span>
+                  <h2 class="section-title">النماذج الامتحانية الستة</h2>
+                </div>
+                <p class="section-note">
+                  كل نموذج مستقل ويغطي المحاضرات الـ 11 دون تكرار. تُحفظ أفضل علامة تلقائياً في متصفحك.
+                </p>
+              </div>
+
+              <div class="asymmetric-grid">
+                ${EXAM_DATA.map(model => {
+                  const rec = progress[model.id];
+                  const isDone = Boolean(rec && rec.completed);
+                  const bestScore = isDone ? rec.bestScore : 0;
+                  const bestPct = isDone ? rec.bestPct : 0;
+                  const qCount = model.questions.length;
+
+                  return `
+                    <article class="model-card ${model.spanClass}">
+                      <div>
+                        <div class="model-top">
+                          <span class="model-index">${model.numeral}</span>
+                          <span class="status-pill ${isDone ? 'done' : ''}">
+                            ${isDone ? `مكتمل · ${bestScore}/${qCount}` : 'لم يُحل بعد'}
+                          </span>
+                        </div>
+
+                        <h3 class="model-title" style="margin-top: 0.9rem;">${model.title}</h3>
+                        <p class="model-meta">${model.meta}</p>
+
+                        <div class="focus-tags">
+                          ${model.focusTags.map(t => `<span class="focus-tag">${t}</span>`).join('')}
+                        </div>
+                      </div>
+
+                      <div class="model-footer">
+                        <div class="model-score-row">
+                          <span>${isDone ? 'أفضل نتيجة مسجلة' : 'التقدم في النموذج'}</span>
+                          <span class="font-mono" style="font-weight: 600;">${bestPct}%</span>
+                        </div>
+                        <div class="mini-rail">
+                          <div class="mini-rail-fill" style="width: ${bestPct}%"></div>
+                        </div>
+                        <button type="button" onclick="QUIZ_ENGINE.startModel(${model.id})" class="btn ${isDone ? 'btn-secondary' : 'btn-primary'}" style="width: 100%; margin-top: 0.25rem;">
+                          <span>${isDone ? 'أعد المحاولة لتحسين علامتك' : `ابدأ النموذج ${model.numeral}`}</span>
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                        </button>
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- HUMAN STORYTELLING SECTION ("لماذا بدأنا؟") -->
+          <section id="why-started" class="story-band reveal">
+            <div class="container story-grid">
+              <div>
+                <span class="kicker">فلسفة العمل</span>
+                <h2 class="section-title" style="margin-top: 0.65rem;">لماذا بدأنا هذا الدفتر؟</h2>
+              </div>
+
+              <div>
+                <div class="story-prose">
+                  <p>
+                    قراءة ملفات PDF وحفظ صيغ SQL نظرياً لا تكفي عندما تواجه ورقة الامتحان العملي. أغلب الأخطاء التي تفقدنا العلامات لا تأتي من جهل المادة، بل من فخاخ دقيقة: أولوية <strong>AND</strong> على <strong>OR</strong>، الفرق بين <strong>COUNT(*)</strong> و<strong>COUNT(col)</strong> مع القيم الفارغة، أو ترتيب إضافة المفتاح الأجنبي في <strong>pgAdmin</strong>.
+                  </p>
+                  <p>
+                    بنينا هذه المساحة الهادئة لتختبر نفسك بصدق قبل دخول المختبر؛ تلميح سريع يوجّه تفكيرك قبل الحل، وتفسير علمي مباشر بعد كل اختيار، دون تسجيل دخول أو تشتيت.
+                  </p>
+                </div>
+
+                <div class="story-metrics">
+                  <div>
+                    <span class="metric-num">108</span>
+                    <span class="metric-desc">سؤالاً مؤتمتاً دون تكرار</span>
+                  </div>
+                  <div>
+                    <span class="metric-num">11</span>
+                    <span class="metric-desc">محاضرة عملية مغطاة بالكامل</span>
+                  </div>
+                  <div>
+                    <span class="metric-num">0</span>
+                    <span class="metric-desc">حسابات أو تعقيد أو إعلانات</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+
+        this.updateNavCta();
+        this.initRevealObserver();
+      },
+
+      renderQuiz() {
+        const root = document.getElementById('appRoot');
+        const st = QUIZ_ENGINE.state;
+        const model = EXAM_DATA.find(m => m.id === st.modelId);
+        const q = st.questions[st.index];
+        const total = st.questions.length;
+        const ans = st.answers[st.index];
+        const isAnswered = Boolean(ans);
+        const pct = Math.round(((st.index + (isAnswered ? 1 : 0)) / total) * 100);
+
+        root.innerHTML = `
+          <section class="container quiz-shell">
+            <div class="quiz-header-bar">
+              <button type="button" onclick="UI_RENDERER.goHome()" class="btn btn-ghost" style="padding-inline: 0.4rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                <span>العودة للنماذج</span>
+              </button>
+
+              <div class="quiz-meta-strip">
+                <span style="font-size: 0.85rem; font-weight: 600; color: var(--ink-secondary);">النموذج ${model.numeral}</span>
+                <span class="lecture-badge">${q.lecture}</span>
+                <span class="counter-mono">${FORMATTER.pad2(st.index + 1)} / ${FORMATTER.pad2(total)}</span>
+              </div>
+            </div>
+
+            <div class="quiz-progress-rail" aria-label="تقدم النموذج">
+              <div class="quiz-progress-fill" style="width: ${pct}%"></div>
+            </div>
+
+            <div class="question-sheet">
+              <h2 class="question-text">
+                ${FORMATTER.formatProse(q.q)}
+              </h2>
+
+              <div class="options-list" role="radiogroup" aria-label="خيارات السؤال">
+                ${q.displayOptions.map((optText, idx) => {
+                  let cls = '';
+                  let icon = '';
+                  if (isAnswered) {
+                    if (idx === q.displayCorrect) {
+                      cls = 'is-correct';
+                      icon = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5D4E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+                    } else if (idx === ans.selected) {
+                      cls = 'is-wrong';
+                      icon = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A24936" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+                    } else {
+                      cls = 'is-dimmed';
+                    }
+                  }
+
+                  return `
+                    <button
+                      type="button"
+                      onclick="QUIZ_ENGINE.selectOption(${idx})"
+                      ${isAnswered ? 'disabled' : ''}
+                      class="option-card ${cls}"
+                    >
+                      <span class="option-letter">${CONFIG.LETTERS[idx]}</span>
+                      <span class="option-content">${FORMATTER.formatProse(optText)}</span>
+                      ${icon}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${st.hintOpen ? `
+                <div class="hint-box">
+                  <span class="hint-label">تلميح موجّه</span>
+                  ${FORMATTER.formatProse(q.hint)}
+                </div>
+              ` : ''}
+
+              ${isAnswered ? `
+                <div class="explanation-box ${ans.isCorrect ? 'correct' : 'wrong'}">
+                  <span class="explanation-title">${ans.isCorrect ? 'إجابة صحيحة' : 'إجابة غير صحيحة'}</span>
+                  <p><strong>التفسير العلمي:</strong> ${FORMATTER.formatProse(q.explanation)}</p>
+                </div>
+              ` : ''}
+
+              <div class="quiz-action-bar">
+                <button type="button" onclick="QUIZ_ENGINE.toggleHint()" class="btn btn-secondary">
+                  ${st.hintOpen ? 'إخفاء التلميح' : 'إظهار التلميح'}
+                </button>
+
+                <span class="kbd-hint">اختصارات: 1–4 للاختيار · H للتلميح · Enter للتالي</span>
+
+                <button
+                  type="button"
+                  onclick="QUIZ_ENGINE.next()"
+                  ${!isAnswered ? 'disabled' : ''}
+                  class="btn btn-primary"
+                >
+                  <span>${st.index === total - 1 ? 'عرض نتيجة النموذج' : 'السؤال التالي'}</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                </button>
+              </div>
+            </div>
+          </section>
+        `;
+      },
+
+      renderResults() {
+        const root = document.getElementById('appRoot');
+        const st = QUIZ_ENGINE.state;
+        const model = EXAM_DATA.find(m => m.id === st.modelId);
+        const total = st.questions.length;
+        const pct = Math.round((st.score / total) * 100);
+        const wrongCount = total - st.score;
+        const hasNext = st.modelId < EXAM_DATA.length;
+
+        let verdict = 'تحتاج إلى مراجعة المحاضرات التي أخطأت فيها ثم إعادة المحاولة.';
+        if (pct >= 90) verdict = 'إتقان واضح للتفاصيل والفخاخ الامتحانية في هذا النموذج.';
+        else if (pct >= 75) verdict = 'مستوى جيد جداً؛ راجع الأخطاء القليلة لتثبيت العلامة الكاملة.';
+        else if (pct >= 55) verdict = 'أساس جيد، لكن بعض التفاصيل الدقيقة ما زالت بحاجة لتركيز.';
+
+        const r = 62;
+        const circ = 2 * Math.PI * r;
+        const offset = circ - (pct / 100) * circ;
+
+        const filtered = st.reviewFilter === 'wrong'
+          ? st.answers.filter(a => !a.isCorrect)
+          : st.answers;
+
+        root.innerHTML = `
+          <section class="container results-shell">
+            <div class="scorecard">
+              <div class="ring-wrap">
+                <svg class="ring-svg" viewBox="0 0 148 148">
+                  <circle cx="74" cy="74" r="${r}" fill="none" stroke="#ECE7DC" stroke-width="8" />
+                  <circle id="resultRing" cx="74" cy="74" r="${r}" fill="none" stroke="#4A5D4E" stroke-width="8" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${circ}" class="ring-progress" />
+                </svg>
+                <div class="ring-center">
+                  <span class="ring-pct">${pct}%</span>
+                  <span class="ring-fraction">${st.score} / ${total}</span>
+                </div>
+              </div>
+
+              <div>
+                <span class="kicker">تقييم النموذج ${model.numeral} · الزمن ${FORMATTER.durationLabel(st.elapsed)}</span>
+                <h2 class="section-title" style="margin-top: 0.45rem; margin-bottom: 0.5rem;">${model.title}</h2>
+                <p style="color: var(--ink-secondary); font-size: 0.96rem;">${verdict}</p>
+
+                <div class="scorecard-actions">
+                  ${hasNext ? `
+                    <button type="button" onclick="QUIZ_ENGINE.startModel(${st.modelId + 1})" class="btn btn-primary">
+                      <span>الانتقال إلى النموذج التالي</span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    </button>
+                  ` : ''}
+                  <button type="button" onclick="QUIZ_ENGINE.startModel(${st.modelId})" class="btn btn-secondary">إعادة هذا النموذج</button>
+                  <button type="button" onclick="UI_RENDERER.goHome()" class="btn btn-ghost">العودة إلى الرئيسية</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem;">
+                <h3 class="font-serif" style="font-size: 1.45rem; font-weight: 700;">مراجعة الإجابات والتفسير العلمي</h3>
+                <div class="filter-tabs" role="tablist">
+                  <button type="button" role="tab" aria-selected="${st.reviewFilter === 'wrong'}" onclick="QUIZ_ENGINE.setReviewFilter('wrong')" class="filter-tab ${st.reviewFilter === 'wrong' ? 'active' : ''}">
+                    مراجعة الأخطاء فقط (${wrongCount})
+                  </button>
+                  <button type="button" role="tab" aria-selected="${st.reviewFilter === 'all'}" onclick="QUIZ_ENGINE.setReviewFilter('all')" class="filter-tab ${st.reviewFilter === 'all' ? 'active' : ''}">
+                    عرض جميع الأسئلة (${total})
+                  </button>
+                </div>
+              </div>
+
+              ${filtered.length === 0 ? `
+                <div class="review-card correct" style="text-align: center; padding: 2rem;">
+                  <strong style="color: var(--accent-olive);">لم ترتكب أي خطأ في هذا النموذج. أداء متكامل.</strong>
+                </div>
+              ` : `
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                  ${filtered.map(item => `
+                    <article class="review-card ${item.isCorrect ? 'correct' : 'wrong'}">
+                      <div style="display: flex; justify-content: space-between; gap: 1rem; font-size: 0.8rem; color: var(--ink-muted);">
+                        <span>السؤال ${FORMATTER.pad2(item.index + 1)} · ${item.question.lecture}</span>
+                        <strong style="color: ${item.isCorrect ? 'var(--accent-olive)' : 'var(--accent-terracotta)'};">
+                          ${item.isCorrect ? 'صحيحة' : 'خاطئة'}
+                        </strong>
+                      </div>
+
+                      <p class="font-serif" style="font-size: 1.15rem; font-weight: 700; line-height: 1.65;">
+                        ${FORMATTER.formatProse(item.question.q)}
+                      </p>
+
+                      <div class="review-answers-grid">
+                        <div class="review-ans-box ${item.isCorrect ? 'correct' : 'wrong'}">
+                          <span style="display: block; font-size: 0.74rem; color: var(--ink-muted); margin-bottom: 0.2rem;">إجابتك:</span>
+                          <strong>${CONFIG.LETTERS[item.selected]})</strong> ${FORMATTER.formatProse(item.options[item.selected])}
+                        </div>
+                        ${!item.isCorrect ? `
+                          <div class="review-ans-box correct">
+                            <span style="display: block; font-size: 0.74rem; color: var(--accent-olive); margin-bottom: 0.2rem;">الإجابة الصحيحة:</span>
+                            <strong>${CONFIG.LETTERS[item.correct]})</strong> ${FORMATTER.formatProse(item.options[item.correct])}
+                          </div>
+                        ` : ''}
+                      </div>
+
+                      <p style="font-size: 0.88rem; color: var(--ink-secondary); background: var(--bg-canvas); padding: 0.75rem 0.9rem; border-radius: 4px; border: 1px solid var(--border-hairline);">
+                        <strong style="color: var(--ink-primary);">السبب:</strong> ${FORMATTER.formatProse(item.question.explanation)}
+                      </p>
+                    </article>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+          </section>
+        `;
+
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            const ring = document.getElementById('resultRing');
+            if (ring) ring.style.strokeDashoffset = offset;
+          }, 80);
+        });
+      }
+    };
+
+    /* =========================================================================
+       MODULE 8: GLOBAL EVENTS & BOOTSTRAP
+       ========================================================================= */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        MODAL_MANAGER.closeAll();
+        return;
+      }
+      if (QUIZ_ENGINE.state.view !== 'quiz') return;
+
+      const key = e.key.toLowerCase();
+      if (['1', '2', '3', '4'].includes(key)) {
+        QUIZ_ENGINE.selectOption(parseInt(key, 10) - 1);
+      } else if (['a', 'b', 'c', 'd'].includes(key)) {
+        QUIZ_ENGINE.selectOption(['a', 'b', 'c', 'd'].indexOf(key));
+      } else if (key === 'h') {
+        QUIZ_ENGINE.toggleHint();
+      } else if (e.key === 'Enter' && QUIZ_ENGINE.state.answers[QUIZ_ENGINE.state.index]) {
+        e.preventDefault();
+        QUIZ_ENGINE.next();
+      }
+    });
+
+    // Close modals when clicking backdrop
+    ['resetModal', 'contactModal'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('click', (e) => {
+          if (e.target === el) MODAL_MANAGER.closeAll();
+        });
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      UI_RENDERER.renderHome();
+    });
+  </script>
+</body>
+</html>
